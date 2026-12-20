@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevant Patel — Kevlops</title>
+<meta name="description" content="Kevant Patel is a Calgary software developer focused on backend engineering for AI-integrated applications: Python, FastAPI, PostgreSQL, Docker and Azure.">
+<link rel="canonical" href="https://kevant1302.github.io/">
+<meta name="theme-color" content="#F4F4EF">
+
+<!-- Link previews (LinkedIn, Slack, iMessage, X) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kevant1302.github.io/">
+<meta property="og:title" content="Kevant Patel — Kevlops">
+<meta property="og:description" content="Backend engineering for AI-integrated applications. Calgary, Alberta.">
+<meta property="og:image" content="https://kevant1302.github.io/assets/social/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kevlops logo with the line: I build the part of the app you don't see.">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Icons -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Self-hosted fonts (SIL Open Font License, see /fonts) -->
+<link rel="preload" href="/fonts/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Sora";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/sora-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+  /* Greek subset only so the Δ renders in Plex */
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-greek-400-normal.woff2) format("woff2");unicode-range:U+0370-03FF}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-greek-600-normal.woff2) format("woff2");unicode-range:U+0370-03FF}
+  @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+
+  /* Kevlops tokens (mirror the Figma variables) */
+  :root{
+    --midnight:#121B20; --charcoal:#1C272C; --charcoal-lift:#263540;
+    --mint:#8FD0C9; --deep-teal:#0B6168; --teal-tint:#D5EAE7;
+    --ivory:#F4F4EF; --snowcap:#FAFAF7; --white:#FFFFFF;
+    --graphite:#34434A; --slate:#56656B; --muted-grey:#8E9EA3; --mist:#DCE3E1;
+    --larch:#C9A227;
+    /* semantic */
+    --surface-page:var(--ivory); --surface-raised:var(--white); --surface-inverse:var(--charcoal); --surface-code:var(--midnight);
+    --text-primary:var(--charcoal); --text-secondary:var(--slate); --text-on-inverse:var(--ivory); --text-on-inverse-muted:var(--muted-grey);
+    --interactive:var(--deep-teal); --interactive-on-inverse:var(--mint); --border:var(--mist); --status:var(--larch);
+    --display:"Sora", ui-sans-serif, system-ui, sans-serif;
+    --sans:"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --measure:68ch; --gutter:clamp(20px,5vw,64px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;background:var(--surface-page);color:var(--text-primary);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--text-primary)}
+  a{color:var(--interactive);text-underline-offset:3px;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--larch);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--charcoal);color:var(--white);padding:8px 14px;border-radius:6px;z-index:10}
+  .skip:focus{left:12px}
+
+  /* Header */
+  header.site{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ivory) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+  header.site.scrolled{border-bottom-color:var(--border)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center}
+  .brand img{display:block;height:38px;width:auto}
+  nav.site ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+  nav.site a{color:var(--text-primary);text-decoration:none;font-weight:500;font-size:15px}
+  nav.site a:hover{color:var(--interactive)}
+
+  /* Hero with the Δ lattice (60° structure lines, faint) */
+  .hero{position:relative;overflow:hidden;padding:72px 0 104px}
+  .hero::before{content:"";position:absolute;inset:-10% -20% -10% 45%;pointer-events:none;
+    background:
+      repeating-linear-gradient(0deg, rgba(28,39,44,.07) 0 1px, transparent 1px 34.64px),
+      repeating-linear-gradient(60deg, rgba(28,39,44,.07) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(-60deg, rgba(28,39,44,.07) 0 1px, transparent 1px 40px);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  .hero-grid > div:first-child{padding-top:36px}
+  .hello{font-size:17px;color:var(--text-secondary);margin:0 0 18px}
+  .hello strong{color:var(--text-primary);font-weight:600}
+  h1{font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0 0 24px;max-width:13ch}
+  .lede{font-size:clamp(17px,1.6vw,19px);color:var(--text-secondary);max-width:52ch;margin:0 0 32px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:10px;font:600 15px/1 var(--sans);text-decoration:none;border:1.5px solid var(--interactive)}
+  .btn.primary{background:var(--interactive);color:var(--white)}
+  .btn.primary:hover{background:#084E54;border-color:#084E54}
+  .btn.ghost{color:var(--interactive);background:transparent}
+  .btn.ghost:hover{background:var(--teal-tint)}
+  .status{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:15px;color:var(--text-secondary)}
+  .delta{display:inline-block;width:12px;height:11px;background:var(--status);clip-path:polygon(50% 0,100% 100%,0 100%);flex:none}
+
+  /* API console */
+  .console{background:var(--surface-code);color:var(--text-on-inverse);border-radius:16px;box-shadow:0 30px 60px -30px rgba(18,27,32,.55);overflow:hidden;font-family:var(--mono);font-size:14px}
+  .console-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .method{color:var(--mint);padding:3px 8px;border:1px solid rgba(143,208,201,.45);border-radius:6px;font-size:12.5px}
+  .url{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .url span{color:var(--muted-grey)}
+  .send{font:400 13px var(--mono);background:var(--mint);color:var(--midnight);border:0;border-radius:7px;padding:7px 12px;cursor:pointer}
+  .send:hover{background:#A9DDD7}
+  .endpoints{display:flex;gap:4px;padding:10px 12px 0;flex-wrap:wrap}
+  .endpoints button{font:400 13px var(--mono);color:var(--muted-grey);background:transparent;border:0;border-radius:7px;padding:7px 10px;cursor:pointer}
+  .endpoints button[aria-selected="true"]{color:var(--ivory);background:rgba(255,255,255,.08)}
+  .endpoints button:hover{color:var(--ivory)}
+  .meta{display:flex;gap:14px;padding:12px 18px 0;color:var(--muted-grey);font-size:12.5px}
+  .meta .ok{color:var(--mint)}
+  pre{margin:0;padding:14px 18px 22px;line-height:1.65;white-space:pre-wrap;word-break:break-word;min-height:300px;transition:opacity .18s ease}
+  pre.fade{opacity:.25}
+  .k{color:var(--mint)}.s{color:#E9D49A}.n{color:#F0A6A6}.p{color:var(--muted-grey)}
+
+  /* Sections */
+  section{padding:96px 0;scroll-margin-top:72px}
+  section + section{border-top:1px solid var(--border)}
+  h2{font-size:clamp(30px,3.4vw,40px);letter-spacing:-0.02em;line-height:1.1;margin:0 0 14px}
+  .intro{color:var(--text-secondary);max-width:60ch;margin:0 0 48px;font-size:18px}
+
+  /* Work */
+  .projects{list-style:none;margin:0;padding:0}
+  .project{display:grid;grid-template-columns:minmax(200px,.8fr) 1.6fr .9fr;gap:36px;padding:32px 0;border-top:1px solid var(--border)}
+  .project:last-child{border-bottom:1px solid var(--border)}
+  .project h3{font-size:23px;letter-spacing:-0.01em;line-height:1.2;margin:0 0 10px}
+  .kind{display:inline-block;font-size:13px;font-weight:500;color:var(--interactive);background:var(--teal-tint);padding:3px 10px;border-radius:6px}
+  .kind.personal{color:var(--graphite);background:var(--mist)}
+  .when{display:block;font-size:14px;color:var(--text-secondary);margin-top:10px}
+  .project p{margin:0 0 12px;max-width:var(--measure)}
+  .project .role{color:var(--text-secondary);font-size:15.5px}
+  .stack{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:13px;color:var(--graphite);line-height:1.9}
+  .project .links{margin-top:6px;font-size:15px}
+  .next{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;background:var(--surface-raised);border:1px solid var(--border);border-radius:16px;padding:32px}
+  .next img{width:56px;height:56px}
+  .next h3{margin:0 0 8px;font-size:21px}
+  .next p{margin:0;color:var(--text-secondary);max-width:64ch}
+
+  /* About */
+  .about{display:grid;grid-template-columns:1.25fr .75fr;gap:72px;align-items:start}
+  .about p{max-width:var(--measure)}
+  .about .big{font-size:clamp(20px,2vw,23px);line-height:1.5;color:var(--text-primary)}
+  .side h3{font-family:var(--sans);font-size:15px;font-weight:600;margin:0 0 14px;color:var(--text-secondary)}
+  .off ul{list-style:none;padding:0;margin:0 0 40px}
+  .off li{padding:12px 0;border-top:1px solid var(--border)}
+  .off li:last-child{border-bottom:1px solid var(--border)}
+  .timeline .note{font-size:14px;color:var(--text-secondary);margin:-6px 0 18px}
+  .timeline ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--border)}
+  .timeline li{position:relative;padding:0 0 22px 22px}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:13px;background:#8DB3AF;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .timeline li:first-child::before{background:var(--interactive)}
+  .timeline time{display:block;font-size:14px;color:var(--text-secondary)}
+  .timeline strong{display:block;font-weight:600}
+  .timeline span{font-size:15px;color:var(--text-secondary)}
+
+  /* Stack */
+  .groups{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border)}
+  .group{padding:28px 28px 28px 0}
+  .group + .group{padding-left:28px;border-left:1px solid var(--border)}
+  .group h3{margin:0 0 14px;font-size:18px}
+  .group ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .group li{font:400 13px var(--mono);color:var(--interactive);background:var(--teal-tint);padding:4px 10px;border-radius:6px}
+
+  /* Contact */
+  .contact{background:var(--surface-inverse);color:var(--text-on-inverse);border-top:0;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:-20% -10% -20% 55%;pointer-events:none;
+    background:
+      repeating-linear-gradient(0deg, rgba(143,208,201,.09) 0 1px, transparent 1px 34.64px),
+      repeating-linear-gradient(60deg, rgba(143,208,201,.09) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(-60deg, rgba(143,208,201,.09) 0 1px, transparent 1px 40px);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+  .contact .wrap{position:relative}
+  .contact h2{color:var(--text-on-inverse);max-width:16ch}
+  .contact .intro{color:var(--text-on-inverse-muted)}
+  .channels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--charcoal-lift)}
+  .channels li{padding:26px 24px 26px 0}
+  .channels li + li{padding-left:24px;border-left:1px solid var(--charcoal-lift)}
+  .channels small{display:block;color:var(--text-on-inverse-muted);font-size:14px;margin-bottom:6px}
+  .channels a{color:var(--interactive-on-inverse);font:600 clamp(17px,1.6vw,20px)/1.3 var(--display);text-decoration-color:rgba(143,208,201,.4);word-break:break-word}
+  .channels a:hover{text-decoration-color:var(--mint)}
+
+  footer.site{background:var(--surface-inverse);color:var(--muted-grey);font-size:14px;padding:0 0 40px}
+  footer.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--charcoal-lift);padding-top:24px}
+  footer.site img{height:28px;width:auto;display:block}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero-grid,.about{grid-template-columns:1fr;gap:48px}
+    .hero-grid > div:first-child{padding-top:0}
+    .project{grid-template-columns:1fr;gap:12px}
+    .groups{grid-template-columns:repeat(2,1fr)}
+    .group:nth-child(3){padding-left:0;border-left:0}
+    .group:nth-child(n+3){border-top:1px solid var(--border)}
+  }
+  @media (max-width:640px){
+    .bar{height:64px} .brand img{height:32px}
+    nav.site ul{gap:16px} nav.site li.hide-sm{display:none}
+    .hero{padding:36px 0 64px} .hero::before{inset:auto -40% -10% 10%;height:60%}
+    section{padding:72px 0}
+    .channels{grid-template-columns:1fr}
+    .channels li + li{padding-left:0;border-left:0;border-top:1px solid var(--charcoal-lift)}
+    .groups{grid-template-columns:1fr}
+    .group,.group + .group{padding:22px 0;border-left:0}
+    .group + .group{border-top:1px solid var(--border)}
+    .next{grid-template-columns:1fr}
+    pre{min-height:0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="/assets/brand/kevlops-horizontal-light.svg" width="201" height="48" alt="Kevlops"></a>
+    <nav class="site" aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li class="hide-sm"><a href="#stack">Stack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hello">Hi, I’m <strong>Kevant Patel</strong>, a software developer in Calgary.</p>
+        <h1>I build the part of the app you don’t see.</h1>
+        <p class="lede">APIs, databases, deployments, and the AI features that sit on top of them. I focus on backend engineering for AI-integrated applications, mostly with Python, FastAPI, PostgreSQL, Docker and Azure.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn ghost" href="mailto:kevant.patel13@gmail.com">Email me</a>
+        </div>
+        <p class="status"><span class="delta" aria-hidden="true"></span>Open to software developer roles in Calgary</p>
+      </div>
+
+      <div class="console" role="region" aria-label="Profile shown as an API response">
+        <div class="console-top">
+          <span class="method">GET</span>
+          <span class="url" id="url"><span>api.kevlops.dev</span>/kevant</span>
+          <button class="send" id="send" type="button">Send</button>
+        </div>
+        <div class="endpoints" role="tablist" aria-label="Endpoints">
+          <button role="tab" aria-selected="true" data-ep="kevant">/kevant</button>
+          <button role="tab" aria-selected="false" data-ep="delta">/delta</button>
+          <button role="tab" aria-selected="false" data-ep="stack">/stack</button>
+          <button role="tab" aria-selected="false" data-ep="contact">/contact</button>
+        </div>
+        <div class="meta" aria-hidden="true"><span class="ok">200 OK</span><span>application/json</span></div>
+        <pre id="out" aria-live="polite"></pre>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Work</h2>
+      <p class="intro">Real projects, labelled for what they are: academic, client-facing coursework, or personal. Each one shipped something I can talk through in detail.</p>
+      <ul class="projects">
+        <li class="project">
+          <div><h3>TrueCare</h3><span class="kind">Capstone project</span><span class="when">SAIT, Jan – Apr 2026, team of six</span></div>
+          <div>
+            <p>A hospital management system with separate portals for admins, staff and patients: admissions, appointments, medical records, prescriptions, lab results and billing, behind a seven-role permission system with optional MFA.</p>
+            <p class="role">I worked full-stack. We ran it in production on Azure Container Apps on a custom domain through the final showcase, with GitHub Actions doing blue-green releases that ramped traffic 10 → 30 → 60 → 100% behind health checks.</p>
+          </div>
+          <ul class="stack" aria-label="Technologies"><li>Python, FastAPI</li><li>SQLAlchemy 2.0 (async)</li><li>PostgreSQL, Alembic</li><li>JWT, bcrypt</li><li>Docker, Azure</li><li>GitHub Actions</li></ul>
+        </li>
+        <li class="project">
+          <div><h3>BeyondClassroom</h3><span class="kind">Academic project</span><span class="when">SAIT Emerging Trends, 2026, team of six</span></div>
+          <div>
+            <p>Students describe their skills and interests; the app uses retrieval over a Pinecone index and the Claude API to return a ranked list of real projects, each with a plain-language reason it fits.</p>
+            <p class="role">I was the project manager. The team shipped it with unit tests (Jest, Vitest) and a CI/CD pipeline deploying to Vercel and Render.</p>
+            <p class="links"><a href="https://github.com/Kevant1302/BeyondClassroom">View the repository</a></p>
+          </div>
+          <ul class="stack" aria-label="Technologies"><li>React, Vite</li><li>Node.js, Express</li><li>Supabase, PostgreSQL</li><li>Claude API</li><li>Pinecone</li></ul>
+        </li>
+        <li class="project">
+          <div><h3>Oceanarium scheduling</h3><span class="kind">Academic project, external client</span><span class="when">SAIT, 2025, team of five</span></div>
+          <div>
+            <p>Requirements, specification and system design for a cloud scheduling platform that syncs with a ticketing system and assigns tour guides automatically by specialty, language and availability.</p>
+            <p class="role">Four months working with an industry client on scope, webhook and API integration, calendar views, notifications and reporting.</p>
+          </div>
+          <ul class="stack" aria-label="Technologies"><li>Vue 3 (proposed)</li><li>FastAPI</li><li>PostgreSQL</li><li>REST, webhooks</li></ul>
+        </li>
+        <li class="project">
+          <div><h3>Shared Expense Splitter</h3><span class="kind personal">Personal project</span><span class="when">In progress</span></div>
+          <div><p>A small web app my roommates and I use to split household costs, with JSON backup and restore. Next up: modular code, unit tests, GitHub Pages, and eventually accounts with sync.</p></div>
+          <ul class="stack" aria-label="Technologies"><li>HTML, CSS</li><li>JavaScript</li></ul>
+        </li>
+      </ul>
+      <div class="next">
+        <img src="/assets/brand/kevlops-symbol.svg" width="56" height="56" alt="">
+        <div>
+          <h3>Building next: Ourly</h3>
+          <p>A shift scheduling app for restaurants and salons. Owners build the schedule, workers see, swap and offer shifts, and managers get their own admin access. It comes straight from years of working shift schedules myself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About</h2>
+        <p class="big">I started working in my family’s retail business in India when I was twelve. That’s where I learned how a small business actually runs: stock, schedules, customers, and the systems that hold it together.</p>
+        <p>I came to Calgary and finished the Software Development Diploma at SAIT in April 2026. Today I lead the food and consumables team at a new Walmart store, which keeps me close to the problems I like solving in code: people, shifts, inventory and time.</p>
+        <p>At SAIT I was an Outreach Wellness Leader and led the Zen Den facilitator team, so I’m comfortable with the human side of a project too: listening, explaining, and keeping a team steady.</p>
+        <p>Kevlops is my corner of the internet. The name is <em>Kev</em> plus <em>develops</em>. The Δ in the logo is the symbol for change, its three equal sides are the strongest shape in engineering, and with its snowcap it’s also the shape of the mountains west of Calgary.</p>
+      </div>
+      <div class="side">
+        <div class="off">
+          <h3>Off the clock</h3>
+          <ul>
+            <li>Music, most of the day</li>
+            <li>Mountains and water, whenever I can get to them</li>
+            <li>Writing my first novel, a mystery-thriller set in a city a lot like Calgary</li>
+          </ul>
+        </div>
+        <div class="timeline">
+          <h3>Changelog</h3>
+          <p class="note">Every Δ is a change that shipped.</p>
+          <ol>
+            <li><time datetime="2026-10">Oct 2026 – now</time><strong>Team Lead, Food &amp; Consumables</strong><span>Walmart, Calgary</span></li>
+            <li><time datetime="2026-04">April 2026</time><strong>Software Development Diploma</strong><span>SAIT, Calgary</span></li>
+            <li><time datetime="2025-09">Sep 2025 – Apr 2026</time><strong>Zen Den Facilitator Lead</strong><span>SAIT (volunteer)</span></li>
+            <li><time datetime="2025-01">Jan 2025 – Apr 2026</time><strong>Outreach Wellness Leader</strong><span>SAIT</span></li>
+            <li><time datetime="2024-09">Sep 2024 – Oct 2026</time><strong>Consumables and Grocery Associate</strong><span>Walmart, Calgary</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <h2>Stack</h2>
+      <p class="intro">What I reach for first. I’m strongest on the backend and happy to learn whatever your team already uses.</p>
+      <div class="groups">
+        <div class="group"><h3>Backend</h3><ul><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Alembic</li><li>PostgreSQL</li><li>REST</li><li>JWT</li></ul></div>
+        <div class="group"><h3>AI</h3><ul><li>Claude API</li><li>OpenAI API</li><li>Pinecone</li><li>RAG</li></ul></div>
+        <div class="group"><h3>Cloud &amp; DevOps</h3><ul><li>Docker</li><li>Azure Container Apps</li><li>GitHub Actions</li><li>Blue-green deploys</li></ul></div>
+        <div class="group"><h3>Frontend</h3><ul><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Figma</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let’s build something that holds up.</h2>
+      <p class="intro">I’m looking for a software developer role in Calgary, and I’m happy to talk about small freelance builds too. Email is the fastest way to reach me.</p>
+      <ul class="channels">
+        <li><small>Email</small><a href="mailto:kevant.patel13@gmail.com">kevant.patel13@gmail.com</a></li>
+        <li><small>LinkedIn</small><a href="https://www.linkedin.com/in/kevantpatel">linkedin.com/in/kevantpatel</a></li>
+        <li><small>GitHub</small><a href="https://github.com/Kevant1302">github.com/Kevant1302</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <img src="/assets/brand/kevlops-horizontal-dark.svg" width="201" height="48" alt="Kevlops">
+    <span>© 2026 Kevant Patel. Hand-built HTML and CSS. No trackers.</span>
+  </div>
+</footer>
+
+<script>
+  const header=document.querySelector('header.site');
+  const onScroll=()=>header.classList.toggle('scrolled',window.scrollY>8);
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  const data={
+    kevant:{name:"Kevant Patel",based_in:"Calgary, Alberta, Canada",focus:"Backend engineering for AI-integrated applications",education:"Software Development Diploma, SAIT (2026)",open_to:["Software developer roles in Calgary","Small freelance builds"]},
+    delta:{"2024":"Joined Walmart in Calgary","2025":["Outreach Wellness Leader at SAIT","Specified a scheduling platform for an external client"],"2026":["Shipped TrueCare to production on Azure","Graduated from SAIT","Promoted to Team Lead"],next:["Build Ourly","First software developer role"]},
+    stack:{backend:["Python","FastAPI","SQLAlchemy","PostgreSQL"],ai:["Claude API","OpenAI API","Pinecone"],cloud:["Docker","Azure","GitHub Actions"],frontend:["JavaScript","HTML","CSS"]},
+    contact:{email:"kevant.patel13@gmail.com",linkedin:"linkedin.com/in/kevantpatel",github:"github.com/Kevant1302"}
+  };
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function highlight(obj){
+    return esc(JSON.stringify(obj,null,2))
+      .replace(/"([^"]+)"(?=:)/g,'<span class="k">"$1"</span>')
+      .replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>')
+      .replace(/(\n\s+)"([^"]*)"(,?)/g,'$1<span class="s">"$2"</span>$3')
+      .replace(/: (null|true|false|\d+)/g,': <span class="n">$1</span>');
+  }
+  const out=document.getElementById('out'), url=document.getElementById('url');
+  const tabs=[...document.querySelectorAll('.endpoints button')];
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current='kevant';
+  function show(ep){
+    current=ep;
+    tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.ep===ep)));
+    url.innerHTML='<span>api.kevlops.dev</span>/'+ep;
+    const render=()=>{out.innerHTML=highlight(data[ep]);out.classList.remove('fade');};
+    if(reduce) return render();
+    out.classList.add('fade'); setTimeout(render,160);
+  }
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.ep)));
+  tabs.forEach((t,i)=>t.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.dataset.ep);}
+  }));
+  document.getElementById('send').addEventListener('click',()=>show(current));
+  show('kevant');
+</script>
+</body>
+</html>
