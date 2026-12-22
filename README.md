@@ -1,6 +1,6 @@
-# kevant1302.github.io
+# kevlops.com
 
-Source for **[kevant1302.github.io](https://kevant1302.github.io)**, the personal portfolio of Kevant Patel, under the Kevlops brand.
+Source for **[kevlops.com](https://www.kevlops.com)**, the personal portfolio of Kevant Patel, under the Kevlops brand.
 
 Plain HTML and CSS with a small script for the API console. No framework, no build step, no trackers.
 

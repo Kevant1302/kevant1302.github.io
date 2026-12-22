@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevant Patel — Kevlops</title>
 <meta name="description" content="Kevant Patel is a Calgary software developer focused on backend engineering for AI-integrated applications: Python, FastAPI, PostgreSQL, Docker and Azure.">
-<link rel="canonical" href="https://kevant1302.github.io/">
+<link rel="canonical" href="https://www.kevlops.com/">
 <meta name="theme-color" content="#F4F4EF">
 
 <!-- Link previews (LinkedIn, Slack, iMessage, X) -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kevant1302.github.io/">
+<meta property="og:url" content="https://www.kevlops.com/">
 <meta property="og:title" content="Kevant Patel — Kevlops">
 <meta property="og:description" content="Backend engineering for AI-integrated applications. Calgary, Alberta.">
-<meta property="og:image" content="https://kevant1302.github.io/assets/social/og-image.png">
+<meta property="og:image" content="https://www.kevlops.com/assets/social/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kevlops logo with the line: I build the part of the app you don't see.">
@@ -245,7 +245,7 @@
       <div class="console" role="region" aria-label="Profile shown as an API response">
         <div class="console-top">
           <span class="method">GET</span>
-          <span class="url" id="url"><span>api.kevlops.dev</span>/kevant</span>
+          <span class="url" id="url"><span>kevlops.com</span>/kevant</span>
           <button class="send" id="send" type="button">Send</button>
         </div>
         <div class="endpoints" role="tablist" aria-label="Endpoints">
@@ -398,7 +398,7 @@
   function show(ep){
     current=ep;
     tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.ep===ep)));
-    url.innerHTML='<span>api.kevlops.dev</span>/'+ep;
+    url.innerHTML='<span>kevlops.com</span>/'+ep;
     const render=()=>{out.innerHTML=highlight(data[ep]);out.classList.remove('fade');};
     if(reduce) return render();
     out.classList.add('fade'); setTimeout(render,160);
