@@ -1,0 +1,59 @@
+[
+  {
+    "name": "TrueCare",
+    "type": "Capstone project",
+    "when": "SAIT, Jan to Apr 2026",
+    "summary": "Hospital management system with admin, staff and patient portals, run in production on Azure Container Apps with blue-green releases.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "Azure",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "name": "BeyondClassroom",
+    "type": "Academic project",
+    "when": "SAIT, 2026",
+    "summary": "Matches students to real projects using retrieval over Pinecone and the Claude API. I was the project manager.",
+    "stack": [
+      "React",
+      "Node.js",
+      "Supabase",
+      "Claude API",
+      "Pinecone"
+    ],
+    "repo": "https://github.com/Kevant1302/BeyondClassroom"
+  },
+  {
+    "name": "Oceanarium scheduling",
+    "type": "Academic project, external client",
+    "when": "SAIT, 2025",
+    "summary": "Requirements and system design for a cloud scheduling platform that assigns tour guides automatically.",
+    "stack": [
+      "Vue 3 (proposed)",
+      "FastAPI",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "name": "Shared Expense Splitter",
+    "type": "Personal project",
+    "when": "In progress",
+    "summary": "A small web app my roommates and I use to split household costs.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "name": "Ourly",
+    "type": "Personal project",
+    "when": "Building next",
+    "summary": "Shift scheduling for restaurants and salons.",
+    "stack": []
+  }
+]

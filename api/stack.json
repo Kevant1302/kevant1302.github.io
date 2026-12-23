@@ -1,0 +1,23 @@
+{
+  "backend": [
+    "Python",
+    "FastAPI",
+    "SQLAlchemy",
+    "PostgreSQL"
+  ],
+  "ai": [
+    "Claude API",
+    "OpenAI API",
+    "Pinecone"
+  ],
+  "cloud": [
+    "Docker",
+    "Azure",
+    "GitHub Actions"
+  ],
+  "frontend": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ]
+}

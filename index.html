@@ -7,6 +7,49 @@
 <meta name="description" content="Kevant Patel is a Calgary software developer focused on backend engineering for AI-integrated applications: Python, FastAPI, PostgreSQL, Docker and Azure.">
 <link rel="canonical" href="https://www.kevlops.com/">
 <meta name="theme-color" content="#F4F4EF">
+<meta name="color-scheme" content="light dark">
+<script>
+/* Picks light or dark before the page draws: dark after sunset in Calgary, unless the visitor chose a theme. */
+(function () {
+  var KEV = window.KEV = window.KEV || {};
+  var rad = Math.PI / 180, dayMs = 864e5, J1970 = 2440588, J2000 = 2451545, e = rad * 23.4397;
+  function toDays(d) { return d.valueOf() / dayMs - 0.5 + J1970 - J2000; }
+  function fromJulian(j) { return new Date((j + 0.5 - J1970) * dayMs); }
+  KEV.sun = function (date, lat, lng) {
+    lat = lat || 51.0447; lng = lng || -114.0719; /* Calgary */
+    var lw = rad * -lng, phi = rad * lat, d = toDays(date);
+    var n = Math.round(d - 0.0009 - lw / (2 * Math.PI));
+    var ds = 0.0009 + lw / (2 * Math.PI) + n;
+    var M = rad * (357.5291 + 0.98560028 * ds);
+    var L = M + rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M)) + rad * 102.9372 + Math.PI;
+    var dec = Math.asin(Math.sin(e) * Math.sin(L));
+    var noon = J2000 + ds + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+    var w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)));
+    var a = 0.0009 + (w + lw) / (2 * Math.PI) + n;
+    var set = J2000 + a + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+    return { sunrise: fromJulian(noon - (set - noon)), sunset: fromJulian(set) };
+  };
+  KEV.themeMode = function () {
+    try { return localStorage.getItem('kevlops-theme') || 'auto'; } catch (err) { return 'auto'; }
+  };
+  KEV.applyTheme = function () {
+    var mode = KEV.themeMode(), theme = mode;
+    if (mode === 'auto') {
+      var now = new Date(), s = KEV.sun(now);
+      theme = (now < s.sunrise || now > s.sunset) ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = theme;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#121B20' : '#F4F4EF');
+    if (KEV.onThemeChange) KEV.onThemeChange(theme);
+  };
+  KEV.setThemeMode = function (mode) {
+    try { if (mode === 'auto') localStorage.removeItem('kevlops-theme'); else localStorage.setItem('kevlops-theme', mode); } catch (err) {}
+    KEV.applyTheme();
+  };
+  KEV.applyTheme();
+})();
+</script>
 
 <!-- Link previews (LinkedIn, Slack, iMessage, X) -->
 <meta property="og:type" content="website">
@@ -221,6 +264,69 @@
     .next{grid-template-columns:1fr}
     pre{min-height:0}
   }
+  /* ---------- Theme toggle ---------- */
+  .bar-right{display:flex;align-items:center;gap:20px}
+  .theme-toggle{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text-primary);cursor:pointer}
+  .theme-toggle:hover{border-color:var(--interactive);color:var(--interactive)}
+  .theme-toggle svg{width:20px;height:20px}
+  .theme-toggle .moon{display:none}
+  [data-theme="dark"] .theme-toggle .sun{display:none}
+  [data-theme="dark"] .theme-toggle .moon{display:block}
+  .brand .logo-dark{display:none}
+  [data-theme="dark"] .brand .logo-light{display:none}
+  [data-theme="dark"] .brand .logo-dark{display:block}
+
+  /* ---------- Terminal prompt ---------- */
+  .meta .err{color:#F0A6A6}
+  pre{max-height:380px;overflow:auto}
+  .prompt{display:flex;align-items:center;gap:10px;padding:12px 18px 16px;border-top:1px solid rgba(255,255,255,.08)}
+  .prompt span{color:var(--mint)}
+  .prompt input{flex:1;min-width:0;background:transparent;border:0;color:var(--ivory);font:400 14px var(--mono);padding:6px 0;caret-color:var(--mint)}
+  .prompt input::placeholder{color:#6F8186}
+  .prompt input:focus{outline:none}
+  .prompt:focus-within{box-shadow:inset 0 2px 0 var(--larch)}
+  @media (max-width:640px){.bar-right{gap:10px} nav.site ul{gap:14px} nav.site a{font-size:14px} .brand img{height:28px} .theme-toggle{width:36px;height:36px}}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ---------- Secret delta mode ---------- */
+  .delta-range{position:absolute;left:0;right:0;bottom:0;height:170px;z-index:0;pointer-events:none;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .delta-range svg{width:100%;height:100%;display:block}
+  .delta-range .peak{fill:var(--surface-page);stroke:var(--mint);stroke-width:3;stroke-linejoin:round}
+  .delta-range .cap{fill:var(--snowcap);stroke:var(--mint);stroke-width:2;stroke-linejoin:round}
+  [data-theme="light"] .delta-range .peak{fill:var(--charcoal);stroke:var(--mint)}
+  .delta-mode .delta-range{transform:translateY(0)}
+  .hero{transition:padding-bottom .9s cubic-bezier(.2,.8,.2,1)}
+  .delta-mode .hero{padding-bottom:200px}
+  @media (max-width:640px){.delta-range{height:110px}.delta-mode .hero{padding-bottom:130px}}
+  .hero-grid{z-index:1}
+  .delta-mode .hero::before{filter:saturate(2) brightness(.8);animation:lattice-drift 18s linear infinite}
+  @keyframes lattice-drift{to{background-position:0 69.28px,80px 0,-80px 0}}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--charcoal);color:var(--ivory);border:1px solid var(--charcoal-lift);padding:12px 18px;border-radius:10px;font-size:15px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);transition:opacity .25s ease,transform .25s ease;z-index:20;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.delta-range,.hero{transition:none}.delta-mode .hero::before{animation:none}.toast{transition:none}}
+
+  /* ---------- Dark theme (after sunset in Calgary) ---------- */
+  [data-theme="dark"]{
+    --surface-page:var(--midnight); --surface-raised:var(--charcoal); --surface-code:#0D1418;
+    --text-primary:var(--ivory); --text-secondary:#A9B6B9;
+    --interactive:var(--mint); --border:var(--charcoal-lift);
+    color-scheme:dark;
+  }
+  [data-theme="dark"] header.site{background:color-mix(in srgb,var(--midnight) 88%,transparent)}
+  [data-theme="dark"] .hero::before{background:
+      repeating-linear-gradient(0deg, rgba(143,208,201,.07) 0 1px, transparent 1px 34.64px),
+      repeating-linear-gradient(60deg, rgba(143,208,201,.07) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(-60deg, rgba(143,208,201,.07) 0 1px, transparent 1px 40px)}
+  [data-theme="dark"] .btn.primary{color:var(--midnight)}
+  [data-theme="dark"] .btn.primary:hover{background:#A9DDD7;border-color:#A9DDD7}
+  [data-theme="dark"] .btn.ghost:hover{background:rgba(143,208,201,.12)}
+  [data-theme="dark"] .console{border:1px solid var(--charcoal-lift);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+  [data-theme="dark"] .kind,[data-theme="dark"] .group li{color:var(--mint);background:rgba(143,208,201,.12)}
+  [data-theme="dark"] .kind.personal{color:#C5CFCC;background:rgba(255,255,255,.07)}
+  [data-theme="dark"] .stack{color:#C5CFCC}
+  [data-theme="dark"] .timeline li::before{background:#4F7F7A}
+  [data-theme="dark"] .timeline li:first-child::before{background:var(--mint)}
+  [data-theme="dark"] .contact{border-top:1px solid var(--charcoal-lift)}
 </style>
 </head>
 <body>
@@ -228,7 +334,8 @@
 
 <header class="site" id="top">
   <div class="wrap bar">
-    <a class="brand" href="#top"><img src="/assets/brand/kevlops-horizontal-light.svg" width="201" height="48" alt="Kevlops"></a>
+    <a class="brand" href="#top"><img class="logo-light" src="/assets/brand/kevlops-horizontal-light.svg" width="201" height="48" alt="Kevlops"><img class="logo-dark" src="/assets/brand/kevlops-horizontal-dark.svg" width="201" height="48" alt="Kevlops"></a>
+    <div class="bar-right">
     <nav class="site" aria-label="Main">
       <ul>
         <li><a href="#work">Work</a></li>
@@ -237,11 +344,17 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="main">
   <div class="hero">
+    <div class="delta-range" id="delta-range" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
         <p class="hello">Hi, I’m <strong>Kevant Patel</strong>, a software developer in Calgary.</p>
@@ -257,7 +370,7 @@
       <div class="console" role="region" aria-label="Profile shown as an API response">
         <div class="console-top">
           <span class="method">GET</span>
-          <span class="url" id="url"><span>kevlops.com</span>/kevant</span>
+          <span class="url" id="url"><span>kevlops.com</span>/api/kevant.json</span>
           <button class="send" id="send" type="button">Send</button>
         </div>
         <div class="endpoints" role="tablist" aria-label="Endpoints">
@@ -266,8 +379,13 @@
           <button role="tab" aria-selected="false" data-ep="stack">/stack</button>
           <button role="tab" aria-selected="false" data-ep="contact">/contact</button>
         </div>
-        <div class="meta" aria-hidden="true"><span class="ok">200 OK</span><span>application/json</span></div>
+        <div class="meta" aria-hidden="true"><span class="ok" id="status">200 OK</span><span>application/json</span></div>
         <pre id="out" aria-live="polite"></pre>
+        <form class="prompt" id="prompt" autocomplete="off">
+          <label for="cmd" class="sr-only">Type a command, for example help</label>
+          <span aria-hidden="true">$</span>
+          <input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="type help and press Enter">
+        </form>
       </div>
     </div>
   </div>
@@ -384,43 +502,7 @@
   </div>
 </footer>
 
-<script>
-  const header=document.querySelector('header.site');
-  const onScroll=()=>header.classList.toggle('scrolled',window.scrollY>8);
-  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-
-  const data={
-    kevant:{name:"Kevant Patel",based_in:"Calgary, Alberta, Canada",focus:"Backend engineering for AI-integrated applications",education:"Software Development Diploma, SAIT (2026)",open_to:["Software developer roles in Calgary","Small freelance builds"]},
-    delta:{"2024":"Joined Walmart in Calgary","2025":["Zen Den Facilitator at SAIT","Specified a scheduling platform for an external client"],"2026":["Outreach Wellness Leader at SAIT","Shipped TrueCare to production on Azure","Graduated from SAIT","Promoted to Team Lead"],next:["Build Ourly","First software developer role"]},
-    stack:{backend:["Python","FastAPI","SQLAlchemy","PostgreSQL"],ai:["Claude API","OpenAI API","Pinecone"],cloud:["Docker","Azure","GitHub Actions"],frontend:["JavaScript","HTML","CSS"]},
-    contact:{email:"kevant.patel13@gmail.com",linkedin:"linkedin.com/in/kevantpatel",github:"github.com/Kevant1302"}
-  };
-  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  function highlight(obj){
-    return esc(JSON.stringify(obj,null,2))
-      .replace(/"([^"]+)"(?=:)/g,'<span class="k">"$1"</span>')
-      .replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>')
-      .replace(/(\n\s+)"([^"]*)"(,?)/g,'$1<span class="s">"$2"</span>$3')
-      .replace(/: (null|true|false|\d+)/g,': <span class="n">$1</span>');
-  }
-  const out=document.getElementById('out'), url=document.getElementById('url');
-  const tabs=[...document.querySelectorAll('.endpoints button')];
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current='kevant';
-  function show(ep){
-    current=ep;
-    tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.ep===ep)));
-    url.innerHTML='<span>kevlops.com</span>/'+ep;
-    const render=()=>{out.innerHTML=highlight(data[ep]);out.classList.remove('fade');};
-    if(reduce) return render();
-    out.classList.add('fade'); setTimeout(render,160);
-  }
-  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.ep)));
-  tabs.forEach((t,i)=>t.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.dataset.ep);}
-  }));
-  document.getElementById('send').addEventListener('click',()=>show(current));
-  show('kevant');
-</script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/kevlops.js" defer></script>
 </body>
 </html>

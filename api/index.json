@@ -1,0 +1,13 @@
+{
+  "name": "Kevlops API",
+  "description": "A small static API about Kevant Patel, served as JSON by GitHub Pages.",
+  "base_url": "https://www.kevlops.com/api/",
+  "endpoints": {
+    "/api/kevant.json": "Who I am and what I'm looking for",
+    "/api/delta.json": "Changelog: what changed, year by year",
+    "/api/stack.json": "Tools I reach for first",
+    "/api/projects.json": "Projects, labelled for what they are",
+    "/api/contact.json": "How to reach me"
+  },
+  "try": "curl https://www.kevlops.com/api/kevant.json"
+}

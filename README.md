@@ -2,12 +2,21 @@
 
 Source for **[kevlops.com](https://www.kevlops.com)**, the personal portfolio of Kevant Patel, under the Kevlops brand.
 
-Plain HTML and CSS with a small script for the API console. No framework, no build step, no trackers.
+Plain HTML, CSS and JavaScript. No framework, no build step, no trackers.
+
+## Things to try
+
+- **API:** `curl https://www.kevlops.com/api/index.json` lists the endpoints (`kevant`, `delta`, `stack`, `projects`, `contact`).
+- **Terminal:** type `help` in the console on the homepage.
+- **Secret:** type `delta` anywhere on the page.
+- **Day/night:** the site turns dark after sunset in Calgary. Use the sun/moon button to choose, or `theme auto` to follow Calgary again.
 
 ## Structure
 
 ```
-index.html           The site (styles and script are inline)
+index.html           The site (styles inline)
+assets/js/kevlops.js Console, terminal, secret delta mode, day/night theme
+api/                 Static JSON API (also powers the homepage console)
 404.html             Not-found page
 favicon.svg, *.png   Icons
 assets/brand/        Logo files (SVG) from the Kevlops design system
