@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oceanarium scheduling case study | Kevant Patel, Kevlops</title>
+<meta name="description" content="Specification and system design for a tour-guide scheduling platform built with an external client. Try the booking-to-guide assignment simulator.">
+<link rel="canonical" href="https://www.kevlops.com/projects/oceanarium/">
+<meta name="theme-color" content="#F4F4EF">
+<meta name="color-scheme" content="light dark">
+<script src="/assets/js/theme-boot.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.kevlops.com/projects/oceanarium/">
+<meta property="og:title" content="Oceanarium scheduling case study | Kevlops">
+<meta property="og:description" content="Specification and system design for a tour-guide scheduling platform built with an external client. Try the booking-to-guide assignment simulator.">
+<meta property="og:image" content="https://www.kevlops.com/assets/social/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kevlops logo with the line: I build the part of the app you don't see.">
+<meta property="og:site_name" content="Kevlops">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Work", "item": "https://www.kevlops.com/#work"}, {"@type": "ListItem", "position": 2, "name": "Oceanarium scheduling", "item": "https://www.kevlops.com/projects/oceanarium/"}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/case.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img class="logo-light" src="/assets/brand/kevlops-horizontal-light.svg" width="201" height="48" alt="Kevlops home"><img class="logo-dark" src="/assets/brand/kevlops-horizontal-dark.svg" width="201" height="48" alt="Kevlops home"></a>
+    <div class="bar-right">
+      <nav class="site" aria-label="Main">
+        <ul>
+          <li><a href="/#work" aria-current="page">Work</a></li>
+          <li><a href="/#about">About</a></li>
+          <li class="hide-sm"><a href="/#stack">Stack</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="cs-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/#work">Work</a></li><li aria-current="page">Oceanarium scheduling</li></ol></nav>
+    <h1>Oceanarium scheduling</h1>
+    <p class="lede">Requirements, specification and system design for a cloud scheduling platform that turns ticket bookings into tour-guide assignments by specialty, language and availability.</p>
+    <div class="status-line"><span class="tag warn">Design project, not a shipped platform</span></div>
+    <dl class="facts"><div><dt>My role</dt><dd>Specification and system design, as one of five</dd></div><div><dt>Client</dt><dd>An international automation and cloud consultancy</dd></div><div><dt>Timeline</dt><dd>Four months, 2025, SAIT CPRG 301</dd></div><div><dt>Status</dt><dd>Designed and specified, not built by our team</dd></div></dl>
+    
+  </div>
+</div>
+<section class="cs-section band" aria-labelledby="sim-title">
+  <div class="wrap">
+    <h2 id="sim-title">From booking to guide</h2>
+    <p class="intro">Send a booking and watch the rules pick a guide: trained for the tour, speaks the group’s language, and free at that time. When two guides qualify, the one with fewer tours that day gets it. Admins can always override.</p>
+    <div class="panel" id="assign" role="region" aria-label="Guide assignment simulator">
+      <div class="panel-top">
+        <span class="label">assignment simulator</span><span class="pill">sample data</span>
+        <div class="ctl"><button type="button" class="pbtn" data-reset>Reset</button><button type="button" class="pbtn primary" data-send>Send a booking</button></div>
+      </div>
+      <div class="panel-body sim">
+        <div class="card on">
+          <span class="k">webhook: booking.created</span>
+          <div class="kv" data-booking></div>
+        </div>
+        <div class="card">
+          <span class="k">guides checked</span>
+          <table class="checks">
+            <caption class="sr-only">Each guide checked against the booking</caption>
+            <thead><tr><th scope="col">Guide</th><th scope="col">Trained</th><th scope="col">Language</th><th scope="col">Free</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="verdict" role="status"></p>
+          <div class="override">
+            <label for="override-guide">Admin override</label>
+            <select id="override-guide"></select>
+            <button type="button" class="pbtn" data-override>Reassign</button>
+          </div>
+        </div>
+        <div class="card">
+          <span class="k">saturday schedule</span>
+          <table class="cal">
+            <caption class="sr-only">Saturday schedule by guide</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Time</span></th><th scope="col">Ana</th><th scope="col">Bruno</th><th scope="col">Carla</th><th scope="col">Diego</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="sr-only" role="status" data-live></p>
+      </div>
+    </div>
+    <p class="note" style="color:#AFBDC0">A concept built from our specification for an external client. Guides, tours and bookings are sample data. The client’s name is kept private.</p>
+  </div>
+</section>
+
+<section class="cs-section" aria-labelledby="oc-spec">
+  <div class="wrap worked">
+    <div><h2 id="oc-spec">What we specified</h2><p>Four months with an industry client, from the first proposal to a full specification for a web app and a mobile app for admins and guides.</p></div>
+    <dl>
+      <div><dt>Ticketing sync</dt><dd>Webhooks and API calls keep bookings, reschedules and cancellations in step with the client’s ticketing platform.</dd></div>
+      <div><dt>Assignment</dt><dd>Automatic guide assignment by specialty, language and availability, with manual override for admins.</dd></div>
+      <div><dt>Guides</dt><dd>Guides can drop a tour, which triggers reassignment or an admin alert, and can swap tours with each other.</dd></div>
+      <div><dt>Calendar</dt><dd>Day, week and month views with colour-coded status, plus email, SMS and WhatsApp notifications.</dd></div>
+      <div><dt>Reporting</dt><dd>Post-tour surveys with anonymised results, and a dashboard for occupancy, revenue and cancellations.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="cs-section tight" aria-labelledby="oc-built">
+  <div class="wrap">
+    <h2 id="oc-built">Proposed stack</h2>
+    <div class="stackgrid">
+      <section><h3>Frontend</h3><ul><li>Vue 3</li><li>Mobile-first design</li></ul></section>
+      <section><h3>Backend</h3><ul><li>FastAPI</li><li>REST and webhooks</li></ul></section>
+      <section><h3>Data</h3><ul><li>PostgreSQL</li><li>Encrypted sensitive data</li></ul></section>
+      <section><h3>Sign-in</h3><ul><li>Password</li><li>Email OTP, valid 10 minutes</li><li>Magic link</li></ul></section>
+    </div>
+    <p class="credits">Team of five: Jasleen Kaur, Joao Vitor Santiago, Kevant Patel, Naman Khanna and Tushar Dawar.</p>
+  </div>
+</section>
+</main>
+<section class="nextp" aria-label="Next project">
+  <div class="wrap">
+    <div><small>Next project</small><strong>Shared Expense Splitter</strong></div>
+    <a class="go" href="/projects/expense-splitter/">Read the case study<span class="sr-only">: Shared Expense Splitter</span></a>
+  </div>
+</section>
+<footer class="site">
+  <div class="wrap"><span>&copy; 2026 Kevant Patel, Calgary.</span><span><a href="/#work">All projects</a> &middot; <a href="/">kevlops.com</a></span></div>
+</footer>
+<script src="/assets/js/case.js" defer></script>
+</body>
+</html>

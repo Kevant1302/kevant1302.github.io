@@ -11,7 +11,9 @@
       "Docker",
       "Azure",
       "GitHub Actions"
-    ]
+    ],
+    "slug": "truecare",
+    "case_study": "https://www.kevlops.com/projects/truecare/"
   },
   {
     "name": "BeyondClassroom",
@@ -25,7 +27,9 @@
       "Claude API",
       "Pinecone"
     ],
-    "repo": "https://github.com/Kevant1302/BeyondClassroom"
+    "repo": "https://github.com/Kevant1302/BeyondClassroom",
+    "slug": "beyondclassroom",
+    "case_study": "https://www.kevlops.com/projects/beyondclassroom/"
   },
   {
     "name": "Oceanarium scheduling",
@@ -36,7 +40,9 @@
       "Vue 3 (proposed)",
       "FastAPI",
       "PostgreSQL"
-    ]
+    ],
+    "slug": "oceanarium",
+    "case_study": "https://www.kevlops.com/projects/oceanarium/"
   },
   {
     "name": "Shared Expense Splitter",
@@ -47,13 +53,21 @@
       "HTML",
       "CSS",
       "JavaScript"
-    ]
+    ],
+    "slug": "expense-splitter",
+    "case_study": "https://www.kevlops.com/projects/expense-splitter/"
   },
   {
     "name": "Ourly",
     "type": "Personal project",
     "when": "Building next",
-    "summary": "Shift scheduling for restaurants and salons.",
-    "stack": []
+    "summary": "Shift scheduling for restaurants and salons: owners build the week, workers offer and take shifts, managers approve.",
+    "stack": [
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "slug": "ourly",
+    "case_study": "https://www.kevlops.com/projects/ourly/"
   }
 ]

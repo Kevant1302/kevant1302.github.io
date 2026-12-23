@@ -82,6 +82,7 @@
         '  curl <file>       fetch one, e.g. curl stack.json\n' +
         '  stack | delta | contact\n' +
         '  open <github|linkedin|email>\n' +
+        '  open truecare     open a case study (any project)\n' +
         '  date              Calgary time, sunrise and sunset\n' +
         '  theme <light|dark|auto>\n' +
         '  delta-mode        reveal the hidden landscape\n' +
@@ -115,6 +116,7 @@
         setStatus(true, '200 OK');
         return list.map(function (p) {
           return span('\u25B3 ' + p.name, 'k') + '  ' + span(p.type + ' \u2014 ' + p.when, 'p') + '\n  ' + esc(p.summary) +
+            (p.case_study ? '\n  <a href="' + esc(p.case_study) + '">' + esc(p.case_study.replace('https://www.', '')) + '</a>  ' + span('open ' + p.slug, 'p') : '') +
             (p.repo ? '\n  <a href="' + esc(p.repo) + '" target="_blank" rel="noopener">' + esc(p.repo.replace('https://', '')) + '</a>' : '');
         }).join('\n\n');
       });
@@ -122,7 +124,9 @@
     open: function (args) {
       var links = { github: 'https://github.com/Kevant1302', linkedin: 'https://www.linkedin.com/in/kevantpatel', email: 'mailto:kevant.patel13@gmail.com' };
       var key = (args[0] || '').toLowerCase(), target = links[key];
-      if (!target) return span('usage: open <github|linkedin|email>', 'n');
+      var cases = { truecare: 'truecare', beyondclassroom: 'beyondclassroom', oceanarium: 'oceanarium', 'expense-splitter': 'expense-splitter', splitter: 'expense-splitter', ourly: 'ourly' };
+      if (cases[key]) { setTimeout(function () { window.location.href = '/projects/' + cases[key] + '/'; }, 500); return span('Opening the ' + key + ' case study\u2026', 's'); }
+      if (!target) return span('usage: open <github|linkedin|email|truecare|beyondclassroom|oceanarium|splitter|ourly>', 'n');
       if (key === 'email') window.location.href = target; else window.open(target, '_blank', 'noopener');
       return span('Opening ' + key + '\u2026', 's');
     },
@@ -252,6 +256,7 @@
       b.setAttribute('aria-pressed', String(on));
       var label = b.querySelector('.label');
       if (label) label.textContent = on ? 'Leave \u0394 mode' : 'Enter \u0394 mode';
+      else b.setAttribute('aria-label', on ? 'Leave secret \u0394 mode' : 'Enter secret \u0394 mode');
     });
     announce(on ? '\u0394 mode on. A mountain range has risen behind the page. Press Escape or use the Leave button to exit.' : '\u0394 mode off.');
     // On stacked layouts the range sits below the console, so bring it into view when started from a button.
@@ -272,6 +277,30 @@
     if (!e.key || e.key.length !== 1) return;
     buffer = (buffer + e.key.toLowerCase()).slice(-5);
     if (buffer === 'delta') { buffer = ''; setDelta(!deltaOn()); }
+  });
+
+  /* ---------- work: technology filter and diagram playback ---------- */
+  var filterBtns = $$('.wk-filters button'), rows = $$('.wk'), wkStatus = $('#wk-status'), wkEmpty = $('.wk-empty');
+  var FILTER_NAMES = { all: 'all', python: 'Python', javascript: 'JavaScript', azure: 'Azure', ai: 'AI' };
+  filterBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.filter, shown = 0;
+      filterBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      rows.forEach(function (r) {
+        var match = f === 'all' || r.dataset.tags.split(' ').indexOf(f) > -1;
+        r.hidden = !match; if (match) shown++;
+      });
+      if (wkEmpty) wkEmpty.hidden = shown > 0;
+      if (wkStatus) wkStatus.textContent = f === 'all' ? 'Showing all ' + shown + ' projects.' : 'Showing ' + shown + (shown === 1 ? ' project that uses ' : ' projects that use ') + FILTER_NAMES[f] + '.';
+    });
+  });
+  $$('.sv-play').forEach(function (b) {
+    var fig = b.closest('.sv');
+    b.addEventListener('click', function () {
+      fig.classList.remove('playing');
+      void fig.offsetWidth; // restart the animation on every press
+      fig.classList.add('playing');
+    });
   });
 
   /* ---------- theme ---------- */
