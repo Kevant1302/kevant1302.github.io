@@ -1,54 +1,128 @@
-# kevlops.com
+<p align="center">
+  <a href="https://www.kevlops.com">
+    <img src="assets/social/og-image.png" alt="Kevlops: I build the part of the app you don't see. Kevant Patel, backend engineering for AI-integrated applications, Calgary." width="100%">
+  </a>
+</p>
 
-Source for **[kevlops.com](https://www.kevlops.com)**, the personal portfolio of Kevant Patel, under the Kevlops brand.
+<p align="center">
+  <a href="https://www.kevlops.com"><img alt="Website" src="https://img.shields.io/badge/live-kevlops.com-0B6168?style=flat-square"></a>
+  <a href="https://www.kevlops.com/api/"><img alt="API docs" src="https://img.shields.io/badge/API-docs-8FD0C9?style=flat-square&labelColor=1C272C"></a>
+  <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-0-1C272C?style=flat-square">
+  <img alt="Hosted on GitHub Pages" src="https://img.shields.io/badge/hosted-GitHub%20Pages-1C272C?style=flat-square&logo=github">
+  <a href="LICENSE"><img alt="Code licence: MIT" src="https://img.shields.io/badge/code-MIT-56656B?style=flat-square"></a>
+</p>
 
-Plain HTML, CSS and JavaScript. No framework, no build step, no trackers.
+# Kevlops
 
-## Things to try
+The personal portfolio of **Kevant Patel**, a software developer in Calgary focused on backend engineering for AI-integrated applications.
 
-- **API:** `curl https://www.kevlops.com/api/index.json` lists the endpoints (`kevant`, `delta`, `stack`, `projects`, `contact`). Docs: https://www.kevlops.com/api/
-- **Terminal:** type `help` in the console on the homepage.
-- **Secret Δ mode:** type `delta` anywhere outside the terminal, or tap **Enter Δ mode** in the “There’s more beneath the surface” section. `Esc` or **Leave Δ mode** to exit.
-- **Day/night:** the site turns dark after sunset in Calgary. Use the sun/moon button to choose, or `theme auto` to follow Calgary again.
+It's hand-written HTML, CSS and JavaScript with no framework, no build step and no trackers, served by GitHub Pages at **[www.kevlops.com](https://www.kevlops.com)**. Underneath the portfolio there's a working terminal, a public JSON API, a theme that follows Calgary's sunset, and a hidden mountain range.
 
-## Structure
+**Kevlops** = *Kev* + *develops*. The **Δ** is the symbol for change; its three equal sides are the strongest shape in engineering, and with a snowcap it's the mountains west of Calgary.
+
+---
+
+## Features
+
+| | Feature | How to use it |
+|---|---|---|
+| `~$` | **Interactive terminal** | The console in the hero is a real shell session. Type `help`, `projects`, `curl stack.json`, `date` or `theme dark`. ↑ ↓ for history, Tab to complete, Ctrl+L to clear. Phones get quick-command buttons. |
+| `{ }` | **Static JSON API** | Public endpoints under [`/api/`](https://www.kevlops.com/api/), the same files the terminal reads. Try `curl https://www.kevlops.com/api/projects.json`. |
+| `Δ` | **Secret Δ mode** | Type `delta` anywhere outside the terminal, tap **Enter Δ mode** in the *There's more beneath the surface* section, or run `delta-mode`. Leave with Esc, the **Leave Δ mode** button, or by typing it again. |
+| `☾` | **Calgary day and night** | The site turns dark after sunset and light after sunrise **in Calgary**, wherever the visitor is. Override with the sun/moon button; `theme auto` follows Calgary again. |
+
+<p align="center">
+  <img src="docs/delta-mode.png" alt="Secret Δ mode: a three-layer snowcapped mountain range in the day theme and the night theme" width="100%">
+</p>
+
+## API
+
+Read-only JSON, no key needed, callable from any site (GitHub Pages sends `Access-Control-Allow-Origin: *`).
+
+| Endpoint | Returns | Shape |
+|---|---|---|
+| [`/api/index.json`](https://www.kevlops.com/api/index.json) | List of endpoints | object |
+| [`/api/kevant.json`](https://www.kevlops.com/api/kevant.json) | Who I am and what I'm looking for | object |
+| [`/api/projects.json`](https://www.kevlops.com/api/projects.json) | Projects with type, dates, summary and stack | array |
+| [`/api/stack.json`](https://www.kevlops.com/api/stack.json) | Tools I reach for first | object |
+| [`/api/delta.json`](https://www.kevlops.com/api/delta.json) | Changelog, year by year | object |
+| [`/api/contact.json`](https://www.kevlops.com/api/contact.json) | Email, LinkedIn, GitHub, website | object |
+
+```js
+const projects = await (await fetch('https://www.kevlops.com/api/projects.json')).json();
+console.log(projects.map(p => p.name));
+```
+
+Full docs: **[kevlops.com/api](https://www.kevlops.com/api/)**
+
+## How it's built
 
 ```
-index.html           The site (styles inline)
-assets/js/kevlops.js Console, terminal, secret delta mode, day/night theme
-api/                 Static JSON API and its docs page (also powers the homepage console)
-404.html             Not-found page
-favicon.svg, *.png   Icons
-assets/brand/        Logo files (SVG) from the Kevlops design system
-assets/social/       Link preview image
-fonts/               Self-hosted WOFF2 fonts and their licences
-robots.txt, sitemap.xml
-.nojekyll            Tells GitHub Pages to serve files as-is
+index.html             Page, styles inline, plus a tiny head script that picks the theme before first paint
+assets/js/kevlops.js   Terminal, Δ mode, theme controls (one file, no dependencies)
+api/                   Static JSON endpoints and the API docs page
+assets/brand/          Logo files from the Kevlops Figma design system
+assets/social/         Link-preview image
+fonts/                 Self-hosted WOFF2: Sora, IBM Plex Sans (with Greek for Δ), JetBrains Mono
+docs/                  README images
+404.html · robots.txt · sitemap.xml · CNAME · .nojekyll
 ```
+
+**Design decisions**
+
+- **One source of truth.** The terminal fetches `/api/*.json`, so updating a JSON file updates both the site and the API.
+- **No flash at night.** A ~1 KB inline script computes Calgary's sunrise and sunset with a standard solar-position formula and sets the theme before the page draws.
+- **Theme by tokens.** Dark mode only swaps CSS custom properties from the brand palette, so every component follows automatically.
+- **Δ mode costs nothing until used.** The SVG landscape is generated on first activation, sized to the real viewport, from a seeded generator so it looks the same on every visit.
+- **Keyboard and touch are equal.** Every feature works with a mouse, a keyboard or a touchscreen; nothing depends on a physical keyboard.
+
+## Quality
+
+Checked on 23 December 2026:
+
+| Check | Result |
+|---|---|
+| Lighthouse, desktop | 100 Performance · 100 Accessibility · 100 Best Practices · 100 SEO |
+| Lighthouse, mobile | 97 Performance (local test server, no compression) · 100 · 100 · 100 |
+| axe, WCAG 2.1 AA | 0 violations in light and dark themes, including Δ mode |
+| Devices | Desktop 1440, tablet 768, phone 390 portrait and 844 landscape |
+| Motion | `prefers-reduced-motion` turns off all movement |
 
 ## Run locally
 
 ```bash
+git clone https://github.com/Kevant1302/kevlops.git
+cd kevlops
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Paths start with `/`, so open the site through a server, not by double-clicking the file.
+Use a local server rather than opening the file directly: paths start with `/` and the terminal fetches the JSON files.
+
+## Deploy
+
+Pushes to `main` deploy automatically with GitHub Pages (branch `main`, folder `/`). The custom domain `www.kevlops.com` is set in `CNAME`; DNS is on Cloudflare with HTTPS enforced by GitHub Pages.
 
 ## Brand
 
-| Token | Hex |
-|---|---|
-| Charcoal | `#1C272C` |
-| Mint | `#8FD0C9` |
-| Deep Teal | `#0B6168` |
-| Ivory | `#F4F4EF` |
-| Larch | `#C9A227` |
+| Token | Hex | Use |
+|---|---|---|
+| Midnight | `#121B20` | Code surfaces, night background |
+| Charcoal | `#1C272C` | Text, logo tile |
+| Mint | `#8FD0C9` | Δ outline, highlights on dark |
+| Deep Teal | `#0B6168` | Links and buttons on light |
+| Ivory | `#F4F4EF` | Day background |
+| Larch | `#C9A227` | Status and focus |
 
-Type: Sora SemiBold (headlines), IBM Plex Sans (body), JetBrains Mono (code).
+Type: **Sora SemiBold** for headings, **IBM Plex Sans** for body, **JetBrains Mono** for code.
 
-## Licences
+## Licence
 
-- Code: MIT.
-- Fonts: SIL Open Font License 1.1 (see `fonts/`).
-- The Kevlops name, delta symbol and logos are not covered by the MIT licence. Please don't reuse them.
+- **Code:** [MIT](LICENSE).
+- **Fonts:** SIL Open Font License 1.1 (see `fonts/`).
+- **Brand:** the Kevlops name, Δ symbol and logo files are not covered by the MIT licence. Please don't reuse them.
+
+## Contact
+
+**Kevant Patel**, Calgary, Alberta
+[kevant.patel13@gmail.com](mailto:kevant.patel13@gmail.com) · [LinkedIn](https://www.linkedin.com/in/kevantpatel) · [GitHub](https://github.com/Kevant1302) · [kevlops.com](https://www.kevlops.com)
