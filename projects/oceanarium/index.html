@@ -56,10 +56,16 @@
     <h1>Oceanarium scheduling</h1>
     <p class="lede">Requirements, specification and system design for a cloud scheduling platform that turns ticket bookings into tour-guide assignments by specialty, language and availability.</p>
     <div class="status-line"><span class="tag warn">Design project, not a shipped platform</span></div>
-    <dl class="facts"><div><dt>My role</dt><dd>Specification and system design, as one of five</dd></div><div><dt>Client</dt><dd>An international automation and cloud consultancy</dd></div><div><dt>Timeline</dt><dd>Four months, 2025, SAIT CPRG 301</dd></div><div><dt>Status</dt><dd>Designed and specified, not built by our team</dd></div></dl>
+    <dl class="facts"><div><dt>My role</dt><dd>Software development team member: requirements, specification and system design</dd></div><div><dt>Team</dt><dd>5</dd></div><div><dt>Timeline</dt><dd>Four months, 2025, SAIT CPRG 301, for an external client</dd></div><div><dt>Status</dt><dd>Designed and specified, not built by our team</dd></div></dl>
     
   </div>
 </div>
+<section class="glance-wrap" aria-labelledby="glance-title">
+  <div class="wrap">
+    <h2 id="glance-title">At a glance</h2>
+    <dl class="glance"><div><dt>The problem</dt><dd>Tour bookings arrive from a separate ticketing platform, and each tour needs a guide with the right specialty, language and free time.</dd></div><div><dt>The solution</dt><dd>A specified web and mobile platform that syncs bookings by webhook, assigns guides automatically and lets admins override.</dd></div><div><dt>My contribution</dt><dd>Requirements, specification and system design as a member of the team, working with an external client for four months.</dd></div><div><dt>Architecture</dt><dd>Proposed: Vue 3 web and mobile apps, a FastAPI backend and PostgreSQL, with webhooks and API calls to the ticketing platform.</dd></div><div><dt>Try it</dt><dd>Send sample bookings and watch the assignment rules pick a guide. <a href="#assign">Go to the demo</a></dd></div><div><dt>What it shows</dt><dd>Turning a client’s needs into clear requirements and a system design, including a third-party integration.</dd></div></dl>
+  </div>
+</section>
 <section class="cs-section band" aria-labelledby="sim-title">
   <div class="wrap">
     <h2 id="sim-title">From booking to guide</h2>
@@ -92,7 +98,7 @@
           <span class="k">saturday schedule</span>
           <table class="cal">
             <caption class="sr-only">Saturday schedule by guide</caption>
-            <thead><tr><th scope="col"><span class="sr-only">Time</span></th><th scope="col">Ana</th><th scope="col">Bruno</th><th scope="col">Carla</th><th scope="col">Diego</th></tr></thead>
+            <thead><tr><th scope="col"><span class="sr-only">Time</span></th><th scope="col">Guide A</th><th scope="col">Guide B</th><th scope="col">Guide C</th><th scope="col">Guide D</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -125,7 +131,7 @@
       <section><h3>Data</h3><ul><li>PostgreSQL</li><li>Encrypted sensitive data</li></ul></section>
       <section><h3>Sign-in</h3><ul><li>Password</li><li>Email OTP, valid 10 minutes</li><li>Magic link</li></ul></section>
     </div>
-    <p class="credits">Team of five: Jasleen Kaur, Joao Vitor Santiago, Kevant Patel, Naman Khanna and Tushar Dawar.</p>
+    <p class="credits">Team of 5. My part: requirements, specification and system design.</p>
   </div>
 </section>
 </main>

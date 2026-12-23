@@ -13,7 +13,9 @@
       "GitHub Actions"
     ],
     "slug": "truecare",
-    "case_study": "https://www.kevlops.com/projects/truecare/"
+    "case_study": "https://www.kevlops.com/projects/truecare/",
+    "my_role": "Software Developer, full-stack development",
+    "team": "Team of 6 developers"
   },
   {
     "name": "BeyondClassroom",
@@ -29,7 +31,9 @@
     ],
     "repo": "https://github.com/Kevant1302/BeyondClassroom",
     "slug": "beyondclassroom",
-    "case_study": "https://www.kevlops.com/projects/beyondclassroom/"
+    "case_study": "https://www.kevlops.com/projects/beyondclassroom/",
+    "my_role": "Project Manager and software development contributor",
+    "team": "Team of 6 students"
   },
   {
     "name": "Oceanarium scheduling",
@@ -42,7 +46,9 @@
       "PostgreSQL"
     ],
     "slug": "oceanarium",
-    "case_study": "https://www.kevlops.com/projects/oceanarium/"
+    "case_study": "https://www.kevlops.com/projects/oceanarium/",
+    "my_role": "Software development team member: requirements, specification and system design",
+    "team": "Team of 5"
   },
   {
     "name": "Shared Expense Splitter",
@@ -55,7 +61,9 @@
       "JavaScript"
     ],
     "slug": "expense-splitter",
-    "case_study": "https://www.kevlops.com/projects/expense-splitter/"
+    "case_study": "https://www.kevlops.com/projects/expense-splitter/",
+    "my_role": "Independent Software Developer",
+    "team": "Individual project"
   },
   {
     "name": "Ourly",
@@ -68,6 +76,8 @@
       "Docker"
     ],
     "slug": "ourly",
-    "case_study": "https://www.kevlops.com/projects/ourly/"
+    "case_study": "https://www.kevlops.com/projects/ourly/",
+    "my_role": "Independent Software Developer and Product Designer",
+    "team": "Individual project"
   }
 ]

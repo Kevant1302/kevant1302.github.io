@@ -56,22 +56,28 @@
     <h1>Ourly</h1>
     <p class="lede">Shift scheduling for restaurants and salons. Owners lay out the week, workers see their shifts and can offer or swap them, and managers approve the changes. It comes from years of working shift schedules myself.</p>
     <div class="status-line"><span class="tag warn">Project in progress</span><span class="tag warn">Design preview, not a working app</span></div>
-    <dl class="facts"><div><dt>My role</dt><dd>Solo developer and designer</dd></div><div><dt>Status</dt><dd>Planned, in design</dd></div><div><dt>Planned stack</dt><dd>FastAPI, PostgreSQL, Docker</dd></div><div><dt>Built for</dt><dd>Restaurants and salons, more than one business per install</dd></div></dl>
+    <dl class="facts"><div><dt>My role</dt><dd>Independent Software Developer and Product Designer</dd></div><div><dt>Team</dt><dd>Individual project</dd></div><div><dt>Status</dt><dd>Planned, in design</dd></div><div><dt>Planned stack</dt><dd>FastAPI, PostgreSQL, Docker</dd></div></dl>
     
   </div>
 </div>
+<section class="glance-wrap" aria-labelledby="glance-title">
+  <div class="wrap">
+    <h2 id="glance-title">At a glance</h2>
+    <dl class="glance"><div><dt>The problem</dt><dd>Small restaurants and salons need one place to see the schedule, trade shifts and get a manager’s sign-off.</dd></div><div><dt>The solution</dt><dd>A multi-tenant scheduling app: owners build the week, employees offer and take shifts, managers approve changes.</dd></div><div><dt>My contribution</dt><dd>Planning, product design and development on my own.</dd></div><div><dt>Architecture</dt><dd>Planned: FastAPI and PostgreSQL in Docker, with each business as its own tenant.</dd></div><div><dt>Try it</dt><dd>Offer a shift as one employee, take it as another, and approve it as the manager. <a href="#ourly">Go to the demo</a></dd></div><div><dt>What it shows</dt><dd>Product thinking from real shift-work experience, and designing for multi-tenant data.</dd></div></dl>
+  </div>
+</section>
 <section class="cs-section band" aria-labelledby="board-title">
   <div class="wrap">
     <h2 id="board-title">The shift board</h2>
-    <p class="intro">The interaction I’m designing first. Switch who you’re viewing as, then offer a shift as Jon, take it as Priya, and approve it as the manager.</p>
+    <p class="intro">The interaction I’m designing first. Switch who you’re viewing as, then offer a shift as Employee B, take it as Employee C, and approve it as the manager.</p>
     <div class="panel" id="ourly" role="region" aria-label="Shift board preview">
       <div class="panel-top">
         <span class="label">week of jan 12</span><span class="pill">design preview</span>
         <div class="ctl">
         <div class="viewas" role="group" aria-label="View as">
-          <button type="button" aria-pressed="false" data-viewer="Maya">Maya</button>
-          <button type="button" aria-pressed="true" data-viewer="Jon">Jon</button>
-          <button type="button" aria-pressed="false" data-viewer="Priya">Priya</button>
+          <button type="button" aria-pressed="false" data-viewer="Employee A">Employee A</button>
+          <button type="button" aria-pressed="true" data-viewer="Employee B">Employee B</button>
+          <button type="button" aria-pressed="false" data-viewer="Employee C">Employee C</button>
           <button type="button" aria-pressed="false" data-viewer="Manager">Manager</button>
         </div>
         <button type="button" class="pbtn" data-reset>Reset</button>
@@ -90,7 +96,7 @@
         <p class="sr-only" role="status" data-live></p>
       </div>
     </div>
-    <p class="note" style="color:#AFBDC0">Planned project. This preview runs in your browser with sample people and shifts. It is a design, not the finished app.</p>
+    <p class="note" style="color:#AFBDC0">Planned project. This preview runs in your browser with sample employees and shifts. It is a design, not the finished app.</p>
   </div>
 </section>
 

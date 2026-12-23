@@ -248,10 +248,10 @@
     var sendBtn = $('[data-send]', root), resetBtn = $('[data-reset]', root), overBtn = $('[data-override]', root), sel = $('#override-guide', root);
     var bookingEl = $('[data-booking]', root), checksBody = $('.checks tbody', root), verdict = $('.verdict', root), calBody = $('.cal tbody', root), live = $('[data-live]', root);
     var GUIDES = [
-      { name: 'Ana', spec: ['sharks', 'reef'], lang: ['Portuguese', 'English', 'Spanish'] },
-      { name: 'Bruno', spec: ['sharks'], lang: ['English'] },
-      { name: 'Carla', spec: ['reef', 'penguins'], lang: ['Portuguese', 'English'] },
-      { name: 'Diego', spec: ['penguins', 'sharks'], lang: ['Portuguese', 'Spanish'] }
+      { name: 'Guide A', spec: ['sharks', 'reef'], lang: ['Portuguese', 'English', 'Spanish'] },
+      { name: 'Guide B', spec: ['sharks'], lang: ['English'] },
+      { name: 'Guide C', spec: ['reef', 'penguins'], lang: ['Portuguese', 'English'] },
+      { name: 'Guide D', spec: ['penguins', 'sharks'], lang: ['Portuguese', 'Spanish'] }
     ];
     var BOOKINGS = [
       { tour: 'Shark tunnel', spec: 'sharks', time: 10, lang: 'Portuguese', group: 14 },
@@ -341,8 +341,10 @@
     var root = $('#splitter'); if (!root) return;
     var peopleEl = $('.people', root), expEl = $('.expenses', root), balEl = $('.balances', root), setEl = $('.settle', root);
     var totalEl = $('[data-total]', root), payer = $('#exp-payer', root), errP = $('[data-err-person]', root), errE = $('[data-err-exp]', root), live = $('[data-live]', root);
-    var people = ['Asha', 'Ben', 'Chris'];
-    var expenses = [{ d: 'Groceries', p: 'Asha', c: 9630 }, { d: 'Internet', p: 'Ben', c: 6000 }, { d: 'Cleaning supplies', p: 'Chris', c: 2445 }];
+    var people = ['Person A', 'Person B', 'Person C'];
+    var expenses = [{ d: 'Groceries', p: 'Person A', c: 9630 }, { d: 'Internet', p: 'Person B', c: 6000 }, { d: 'Cleaning supplies', p: 'Person C', c: 2445 }];
+    // avatar letter: "Person B" shows B, "Dev" shows D
+    function initial(n) { var w = n.trim().split(/\s+/); return (w.length > 1 ? w[w.length - 1] : w[0]).charAt(0).toUpperCase(); }
     function money(c) { return '$' + (Math.abs(c) / 100).toFixed(2); }
     function balances() {
       var total = expenses.reduce(function (s, e) { return s + e.c; }, 0), n = people.length, bal = {};
@@ -385,7 +387,7 @@
       }).join('');
       var tx = settle(b.bal);
       setEl.innerHTML = tx.length ? tx.map(function (t) {
-        return '<li><span class="av" aria-hidden="true">' + esc(t.from.charAt(0)) + '</span><span class="arrow" aria-hidden="true"></span><span class="av" aria-hidden="true">' + esc(t.to.charAt(0)) + '</span><span class="txt">' + esc(t.from) + ' pays ' + esc(t.to) + ' <span class="mint mono">' + money(t.c) + '</span></span></li>';
+        return '<li><span class="av" aria-hidden="true">' + esc(initial(t.from)) + '</span><span class="arrow" aria-hidden="true"></span><span class="av" aria-hidden="true">' + esc(initial(t.to)) + '</span><span class="txt">' + esc(t.from) + ' pays ' + esc(t.to) + ' <span class="mint mono">' + money(t.c) + '</span></span></li>';
       }).join('') + '<li class="mint" style="display:block;font-weight:600;font-size:14px">' + tx.length + (tx.length === 1 ? ' payment settles' : ' payments settle') + ' everyone</li>' : '<li class="empty">Everyone is even. Nothing to settle.</li>';
       if (msg) say(live, msg + ' ' + (tx.length ? tx.map(function (t) { return t.from + ' pays ' + t.to + ' ' + money(t.c); }).join('. ') + '.' : 'Everyone is even.'));
     }
@@ -420,10 +422,11 @@
   (function () {
     var root = $('#ourly'); if (!root) return;
     var board = $('.board', root), detail = $('.detail', root), live = $('[data-live]', root), viewBtns = $$('.viewas button', root);
-    var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], PEOPLE = ['Maya', 'Jon', 'Priya'];
-    var shifts, viewer = 'Jon', selected = null;
+    var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], PEOPLE = ['Employee A', 'Employee B', 'Employee C'];
+    var shifts, viewer = 'Employee B', selected = null;
     function init() {
-      var s = [['Maya', 0, '9\u20133'], ['Maya', 2, '9\u20133'], ['Maya', 4, '12\u20138'], ['Jon', 1, '4\u201310'], ['Jon', 3, '4\u201310'], ['Jon', 5, '10\u20136'], ['Priya', 0, '12\u20138'], ['Priya', 5, '4\u201310'], ['Priya', 6, '10\u20136']];
+      var A = 'Employee A', B = 'Employee B', E = 'Employee C';
+      var s = [[A, 0, '9\u20133'], [A, 2, '9\u20133'], [A, 4, '12\u20138'], [B, 1, '4\u201310'], [B, 3, '4\u201310'], [B, 5, '10\u20136'], [E, 0, '12\u20138'], [E, 5, '4\u201310'], [E, 6, '10\u20136']];
       shifts = s.map(function (x, i) { return { id: i, owner: x[0], day: x[1], time: x[2], state: 'normal', taker: null }; });
       selected = null;
     }
