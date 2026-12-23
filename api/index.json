@@ -9,5 +9,6 @@
     "/api/projects.json": "Projects, labelled for what they are",
     "/api/contact.json": "How to reach me"
   },
-  "try": "curl https://www.kevlops.com/api/kevant.json"
+  "try": "curl https://www.kevlops.com/api/kevant.json",
+  "docs": "https://www.kevlops.com/api/"
 }

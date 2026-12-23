@@ -6,9 +6,9 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no trackers.
 
 ## Things to try
 
-- **API:** `curl https://www.kevlops.com/api/index.json` lists the endpoints (`kevant`, `delta`, `stack`, `projects`, `contact`).
+- **API:** `curl https://www.kevlops.com/api/index.json` lists the endpoints (`kevant`, `delta`, `stack`, `projects`, `contact`). Docs: https://www.kevlops.com/api/
 - **Terminal:** type `help` in the console on the homepage.
-- **Secret:** type `delta` anywhere on the page.
+- **Secret Δ mode:** type `delta` anywhere outside the terminal, or tap **Enter Δ mode** in the “There’s more beneath the surface” section. `Esc` or **Leave Δ mode** to exit.
 - **Day/night:** the site turns dark after sunset in Calgary. Use the sun/moon button to choose, or `theme auto` to follow Calgary again.
 
 ## Structure
@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no trackers.
 ```
 index.html           The site (styles inline)
 assets/js/kevlops.js Console, terminal, secret delta mode, day/night theme
-api/                 Static JSON API (also powers the homepage console)
+api/                 Static JSON API and its docs page (also powers the homepage console)
 404.html             Not-found page
 favicon.svg, *.png   Icons
 assets/brand/        Logo files (SVG) from the Kevlops design system

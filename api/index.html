@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API docs — Kevlops</title>
+<meta name="description" content="Public JSON endpoints with Kevant Patel's profile, projects, stack and contact details.">
+<link rel="canonical" href="https://www.kevlops.com/api/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<style>
+  @font-face{font-family:"Sora";font-weight:600;font-display:swap;src:url(/fonts/sora-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+  :root{--page:#F4F4EF;--text:#1C272C;--muted:#56656B;--line:#DCE3E1;--link:#0B6168;--code:#121B20;--chip:#D5EAE7}
+  @media (prefers-color-scheme:dark){:root{--page:#121B20;--text:#F4F4EF;--muted:#A9B6B9;--line:#263540;--link:#8FD0C9;--code:#0D1418;--chip:rgba(143,208,201,.12)}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--text);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:56px 24px 80px}
+  a{color:var(--link);text-underline-offset:3px}
+  :focus-visible{outline:3px solid #C9A227;outline-offset:3px;border-radius:4px}
+  .back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;margin-bottom:40px}
+  .back img{width:32px;height:32px}
+  h1{font:600 clamp(32px,5vw,44px)/1.1 "Sora",system-ui,sans-serif;letter-spacing:-0.02em;margin:0 0 14px}
+  h2{font:600 22px/1.25 "Sora",system-ui,sans-serif;margin:48px 0 14px}
+  p{color:var(--muted);max-width:62ch}
+  pre{background:var(--code);color:#F4F4EF;border-radius:12px;padding:16px 18px;overflow-x:auto;font:400 14px/1.6 "JetBrains Mono",monospace}
+  pre .c{color:#8FD0C9}
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:14px;color:var(--muted);font-weight:600}
+  td code{font:400 14px "JetBrains Mono",monospace}
+  td a{background:var(--chip);padding:3px 8px;border-radius:6px;text-decoration:none}
+  td a:hover{text-decoration:underline}
+  ul{color:var(--muted);padding-left:20px}
+  @media (max-width:600px){th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/"><img src="/assets/brand/kevlops-symbol.svg" alt="">Back to kevlops.com</a>
+  <h1>Kevlops API</h1>
+  <p>A small, read-only JSON API about me. It’s plain static files served by GitHub Pages, and it’s the same data the console on my homepage uses. No key, no sign-up, and other sites can call it from the browser.</p>
+
+  <h2>Try it</h2>
+<pre><span class="c">$</span> curl https://www.kevlops.com/api/kevant.json
+{
+  "name": "Kevant Patel",
+  "based_in": "Calgary, Alberta, Canada",
+  "focus": "Backend engineering for AI-integrated applications",
+  …
+}</pre>
+
+  <h2>Endpoints</h2>
+  <table>
+    <thead><tr><th scope="col">Endpoint</th><th scope="col">Returns</th><th scope="col">Shape</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/api/index.json"><code>/api/index.json</code></a></td><td>This list of endpoints</td><td><code>object</code></td></tr>
+      <tr><td><a href="/api/kevant.json"><code>/api/kevant.json</code></a></td><td>Who I am and what I’m looking for</td><td><code>object</code></td></tr>
+      <tr><td><a href="/api/projects.json"><code>/api/projects.json</code></a></td><td>Projects with type, dates, summary and stack</td><td><code>array</code></td></tr>
+      <tr><td><a href="/api/stack.json"><code>/api/stack.json</code></a></td><td>Tools I reach for first, grouped by area</td><td><code>object</code></td></tr>
+      <tr><td><a href="/api/delta.json"><code>/api/delta.json</code></a></td><td>Changelog: what changed, year by year</td><td><code>object</code></td></tr>
+      <tr><td><a href="/api/contact.json"><code>/api/contact.json</code></a></td><td>Email, LinkedIn, GitHub and website</td><td><code>object</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Use it from JavaScript</h2>
+<pre>const res = await fetch('https://www.kevlops.com/api/projects.json');
+const projects = await res.json();
+console.log(projects.map(p =&gt; p.name));</pre>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>Responses are <code>application/json</code> with UTF-8 text.</li>
+    <li>Everything is read-only, so only <code>GET</code> works.</li>
+    <li>Files are cached for about 10 minutes, so a change can take a moment to show up.</li>
+    <li>Source on GitHub: <a href="https://github.com/Kevant1302/kevlops">Kevant1302/kevlops</a></li>
+  </ul>
+</main>
+</body>
+</html>
