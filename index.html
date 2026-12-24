@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevant Patel, Software Developer in Calgary | Kevlops</title>
-<meta name="description" content="Kevant Patel is a Calgary software developer focused on backend engineering for AI-integrated applications: Python, FastAPI, PostgreSQL, Docker and Azure.">
+<meta name="description" content="Kevant Patel is a backend-focused software developer in Calgary: APIs, databases and deployments with Python, FastAPI, PostgreSQL, Docker and Azure.">
 <link rel="canonical" href="https://www.kevlops.com/">
 <meta name="theme-color" content="#F4F4EF">
 <meta name="color-scheme" content="light dark">
@@ -59,7 +59,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kevlops.com/">
 <meta property="og:title" content="Kevant Patel, Software Developer in Calgary | Kevlops">
-<meta property="og:description" content="Software developer in Calgary, Alberta. APIs, databases, deployments and AI-integrated applications, with interactive project case studies.">
+<meta property="og:description" content="Backend-focused software developer in Calgary, Alberta. APIs, databases and deployments, with interactive project case studies.">
 <meta property="og:image" content="https://www.kevlops.com/assets/social/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -83,6 +83,7 @@
   "@type": "Person",
   "name": "Kevant Patel",
   "jobTitle": "Software Developer",
+  "description": "Backend-focused software developer: APIs, databases and deployments.",
   "url": "https://www.kevlops.com/",
   "address": { "@type": "PostalAddress", "addressLocality": "Calgary", "addressRegion": "AB", "addressCountry": "CA" },
   "sameAs": ["https://www.linkedin.com/in/kevantpatel", "https://github.com/Kevant1302"]
@@ -439,62 +440,145 @@
   .wk-stack li{font:500 13px var(--sans);color:var(--interactive);background:var(--teal-tint);padding:4px 10px;border-radius:6px}
   .wk-link{font-weight:600;font-size:15.5px}
   .wk-empty{color:var(--text-secondary);padding:32px 0;border-top:1px solid var(--border)}
-  .sv{position:relative;margin:0;background:var(--midnight);border-radius:16px;overflow:hidden;aspect-ratio:560/300}
-  .sv::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(38,53,64,.45) 0 1px,transparent 1px 40px)}
-  .sv svg{position:relative;display:block;width:100%;height:100%}
-  .sv figcaption{position:absolute;left:20px;top:14px;z-index:1;font:400 12.5px var(--mono);color:#9AABB0}
-  .sv-play{position:absolute;right:14px;top:10px;z-index:2;width:44px;height:30px;border-radius:15px;border:0;background:var(--charcoal-lift);cursor:pointer;display:grid;place-items:center}
-  .sv-play span{width:0;height:0;border-left:10px solid var(--mint);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
-  .sv-play:hover{background:#31475A}
+  /* Card animations: each card wears its project's brand (Figma: 10 / Work cards v3) */
+  .sv{position:relative;margin:0;border-radius:16px;overflow:hidden;background:var(--midnight);display:flex;flex-direction:column}
+  .sv svg{display:block;width:100%;height:auto}
+  .sv text{font-family:var(--sans)}
+  .sv-play{position:absolute;right:12px;top:7px;z-index:2;width:44px;height:30px;border-radius:15px;border:0;background:rgba(15,23,42,.55);cursor:pointer;display:grid;place-items:center}
+  .sv-play span{width:10px;height:10px;border:2px solid #fff;border-left-color:transparent;border-radius:50%;position:relative}
+  .sv-play span::after{content:"";position:absolute;right:-5px;top:-4px;border-left:5px solid #fff;border-top:3px solid transparent;border-bottom:3px solid transparent;transform:rotate(30deg)}
+  .sv-play:hover{background:rgba(15,23,42,.8)}
   .sv-play:focus-visible{outline:3px solid var(--larch);outline-offset:2px}
-  .sv text{font:400 13px var(--mono);fill:var(--ivory)}
-  .sv .sv-s{font-size:12.5px;fill:#9AABB0}
-  .sv .sv-m text{fill:#9AABB0;font-size:12.5px}
-  .sv .mint,.sv .sv-m .mint{fill:var(--mint)}
-  .sv .warn,.sv .sv-m .warn{fill:var(--larch)}
-  .sv .sv-big{font:600 18px var(--display);fill:var(--ivory)}
-  .sv-box{fill:var(--charcoal-lift)}
-  .sv-box.on{fill:var(--deep-teal);stroke:var(--mint);stroke-width:1}
-  .sv-track{fill:var(--charcoal-lift)}
-  .sv-fill{fill:var(--mint);transform-box:fill-box;transform-origin:left center;transform:scaleX(.6)}
-  .sv-gates rect{fill:rgba(244,244,239,.6)}
-  .sv-line rect{fill:var(--mint);opacity:.7}
-  .sv-packet{fill:var(--mint);opacity:0}
-  .sv-ringbg{fill:none;stroke:var(--charcoal-lift);stroke-width:6}
-  .sv-ring{fill:none;stroke:var(--mint);stroke-width:6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:22;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center}
-  .sv-cells rect{fill:var(--charcoal-lift)}
-  .sv-busy{fill:var(--larch);opacity:.75}
-  .sv-slot{fill:var(--deep-teal);stroke:var(--mint);stroke-width:1.5}
-  .sv-arrow{fill:none;stroke:var(--mint);stroke-width:2;stroke-dasharray:100;stroke-dashoffset:0}
-  .sv-head{fill:var(--mint)}
-  .sv-av circle{fill:var(--charcoal-lift);stroke:var(--mint);stroke-width:1.5}
-  .sv-shift rect{fill:var(--deep-teal)}
-  .sv-offer{fill:none;stroke:var(--mint);stroke-width:1.5;stroke-dasharray:4 3}
-  .sv-taken{fill:var(--mint);opacity:.9;transform:translateY(74px)}
-  /* motion only on request (play button), never on load */
-  .sv.playing .a-ramp{animation:sv-ramp 4.2s cubic-bezier(.4,0,.2,1) both}
-  .sv.playing .a-packet{animation:sv-packet 2.6s ease-in-out both}
-  .sv.playing .a-ring{animation:sv-ring 1.2s ease-out 2.4s both}
-  .sv.playing .a-booking{animation:sv-in .9s cubic-bezier(.16,.84,.24,1) both}
-  .sv.playing .a-slot{animation:sv-slot 1.6s ease .8s both}
-  .sv.playing .a-draw{animation:sv-draw 1.2s ease both}
-  .sv.playing .a-draw.d2{animation-delay:.9s}
-  .sv.playing .a-take{animation:sv-take 2.4s cubic-bezier(.4,0,.2,1) both}
-  @keyframes sv-ramp{0%{transform:scaleX(0)}12%,22%{transform:scaleX(.1)}34%,44%{transform:scaleX(.3)}58%,68%{transform:scaleX(.6)}84%,100%{transform:scaleX(1)}}
-  @keyframes sv-packet{0%{opacity:1;transform:translate(104px,138px)}95%{opacity:1;transform:translate(462px,138px)}100%{opacity:0;transform:translate(466px,138px)}}
-  @keyframes sv-ring{from{stroke-dashoffset:100}to{stroke-dashoffset:22}}
-  @keyframes sv-in{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
-  @keyframes sv-slot{0%{fill:var(--charcoal-lift);stroke-opacity:0}40%{fill:var(--charcoal-lift);stroke-opacity:1}100%{fill:var(--deep-teal);stroke-opacity:1}}
-  @keyframes sv-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-  @keyframes sv-take{0%,30%{opacity:0;transform:translateY(0)}45%{opacity:.9;transform:translateY(0)}100%{opacity:.9;transform:translateY(74px)}}
+  .sv-caps{position:relative;min-height:3.6em;padding:14px 18px 12px;font:400 14.5px/1.45 var(--sans);background:var(--cap-bg);color:var(--cap-fg)}
+  .sv-caps p{position:absolute;left:18px;right:18px;top:14px;margin:0;opacity:0}
+  .sv-caps p:last-of-type{opacity:1}
+  .sv-prog{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--cap-accent);transform-origin:left;transform:scaleX(1)}
+  .sv-tc{--cap-bg:#0F172A;--cap-fg:#E2E8F0;--cap-accent:#3B82F6}
+  .sv-bc{--cap-bg:#0F172A;--cap-fg:#E2E8F0;--cap-accent:#14B8A6}
+  .sv-oc{--cap-bg:#0E3449;--cap-fg:#EAF6F8;--cap-accent:#3CC6D8}
+  .sv-es{--cap-bg:#1C2B24;--cap-fg:#EEF4EF;--cap-accent:#2F9E6B}
+  .sv-ou{--cap-bg:#1E1A33;--cap-fg:#F3F1FA;--cap-accent:#8B7CF6}
+  /* TrueCare: Inter, slate and blue, red heart mark */
+  .sv-tc text{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .sv-tc .tc-brand{font-weight:700;font-size:17px;fill:#0F172A}
+  .sv-tc .tc-sub2,.sv-tc .tc-l{font-size:12px;fill:#64748B}
+  .sv-tc .tc-h{font-weight:700;font-size:15px;fill:#0F172A}
+  .sv-tc .tc-v{font-size:13px;fill:#0F172A}
+  .sv-tc .tc-btn{font-weight:600;font-size:13.5px;fill:#fff}
+  .sv-tc .tc-nt{font-weight:600;font-size:14px;fill:#fff}
+  .sv-tc .tc-mono,.sv-tc .tc-m{font-family:var(--mono)}
+  .sv-tc .tc-mono{font-size:13px;fill:#93C5FD}
+  .sv-tc .tc-sub{font-size:11.5px;fill:#94A3B8}
+  /* BeyondClassroom: Plus Jakarta Sans, teal, paper-plane mark */
+  .sv-bc text{font-family:"Plus Jakarta Sans","Segoe UI",var(--sans),sans-serif}
+  .sv-bc .bc-brand{font-weight:700;font-size:17px;fill:#0F172A}
+  .sv-bc .bc-sub2,.sv-bc .bc-l{font-size:12px;fill:#64748B}
+  .sv-bc .bc-h{font-weight:700;font-size:15px;fill:#0F172A}
+  .sv-bc .bc-chip{font-size:12px;font-weight:600;fill:#0F766E}
+  .sv-bc .bc-btn{font-weight:600;font-size:13.5px;fill:#fff}
+  .sv-bc .bc-pct{font-weight:700;font-size:12px;fill:#0D9488}
+  .sv-bc .bc-v{font-size:12.5px;fill:#0F172A}
+  .sv-bc .bc-nt{font-weight:600;font-size:14px;fill:#fff}
+  .sv-bc .bc-mono{font-family:var(--mono);font-size:13px;fill:#5EEAD4}
+  .sv-bc .bc-sub{font-size:11.5px;fill:#94A3B8}
+  /* Oceanarium: neutral ocean identity for a proposed design (no client branding) */
+  .sv-oc .oc-brand{font:600 16px var(--display);fill:#EAF6F8}
+  .sv-oc .oc-tag{font:400 11px var(--mono);fill:#9FD8E2}
+  .sv-oc .oc-h{font-weight:600;font-size:14px;fill:#EAF6F8}
+  .sv-oc .oc-l{font-size:11.5px;fill:#8FB3C2}
+  .sv-oc .oc-cell{font-weight:600;font-size:11px;fill:#fff}
+  .sv-oc .oc-cell.dk{fill:#0B2A3C}
+  .sv-oc .oc-ok{font-weight:600;font-size:12.5px;fill:#3CC6D8}
+  .sv-oc .oc-nt{font-weight:600;font-size:14px;fill:#EAF6F8}
+  .sv-oc .oc-mono{font-family:var(--mono);font-size:13px;fill:#3CC6D8}
+  .sv-oc .oc-sub{font-size:11.5px;fill:#8FB3C2}
+  /* Shared Expense Splitter: paper and green, split-coin mark */
+  .sv-es .es-brand{font:600 16px var(--display);fill:#1C2B24}
+  .sv-es .es-h{font-weight:600;font-size:15px;fill:#1C2B24}
+  .sv-es .es-av{font-weight:700;font-size:12px;fill:#1F7A54}
+  .sv-es .es-v{font-weight:600;font-size:13px;fill:#1C2B24}
+  .sv-es .es-l{font-size:11.5px;fill:#6B7A70}
+  .sv-es .es-amt{font-family:var(--mono);font-size:13px;fill:#1C2B24}
+  .sv-es .es-pay{font-weight:600;font-size:13px;fill:#1F7A54}
+  .sv-es .es-nt{font-weight:600;font-size:14px;fill:#EEF4EF}
+  .sv-es .es-sub{font-size:11.5px;fill:#A9BBAF}
+  .sv-es .es-m{font-family:var(--mono)}
+  /* Ourly: ink and violet, clock mark */
+  .sv-ou .ou-brand{font:700 18px var(--display);fill:#F3F1FA}
+  .sv-ou .ou-tag{font:400 11px var(--mono);fill:#C9C2F5}
+  .sv-ou .ou-h{font-weight:600;font-size:14px;fill:#F3F1FA}
+  .sv-ou .ou-l{font-size:11.5px;fill:#A39FBF}
+  .sv-ou .ou-cell{font-weight:600;font-size:11.5px;fill:#fff}
+  .sv-ou .ou-pill{font-size:11px;font-weight:600;fill:#F3F1FA}
+  .sv-ou .ou-nt{font-weight:600;font-size:14px;fill:#F3F1FA}
+  .sv-ou .ou-mono{font-family:var(--mono);font-size:13px;fill:#C9C2F5}
+  .sv-ou .ou-sub{font-size:11.5px;fill:#A39FBF}
+  /* Shared motion. Still frame = final frame; .playing replays the story (9.2s). */
+  .sv .a-blip,.sv .a-ripple,.sv .pk{opacity:0}
+  .sv .a-blip.hold{opacity:1}
+  .sv .a-pop{transform-box:fill-box;transform-origin:center}
+  .sv .a-ripple{transform-box:fill-box;transform-origin:center}
+  .sv.playing .a-in{animation:svx-in .5s ease both}
+  .sv.playing .a-pop{animation:svx-pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+  .sv.playing .a-blip{animation:svx-blip 1.6s ease both}
+  .sv.playing .a-blip.hold{animation-name:svx-hold;animation-duration:.4s}
+  .sv.playing .a-blip.hold-out{animation-duration:4s}
+  .sv.playing .a-ripple{animation:svx-ripple .8s ease-out both}
+  .sv.playing .sv-prog{animation:svx-prog 9.2s linear both}
+  .sv.playing .sv-caps .c1{animation:svx-cap 2.2s ease both}
+  .sv.playing .sv-caps .c2{animation:svx-cap 2.2s ease 2.2s both}
+  .sv.playing .sv-caps .c3{animation:svx-cap 2.2s ease 4.4s both}
+  .sv.playing .sv-caps .c4{animation:svx-in .4s ease 6.6s both}
+  .sv.playing .tc-pk{animation:tc-pk 6s ease-in-out 1.2s both}
+  .sv.playing .bc-pk{animation:bc-pk 6s ease-in-out 1.2s both}
+  .sv.playing .oc-pk{animation:oc-pk 6.4s ease-in-out .4s both}
+  .sv.playing .ou-move{animation:ou-move .9s cubic-bezier(.4,0,.2,1) 4.4s both}
+  @keyframes svx-in{from{opacity:0}to{opacity:1}}
+  @keyframes svx-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+  @keyframes svx-blip{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+  @keyframes svx-hold{from{opacity:0}to{opacity:1}}
+  @keyframes svx-ripple{0%{opacity:.7;transform:scale(.3)}100%{opacity:0;transform:scale(1.7)}}
+  @keyframes svx-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes svx-cap{0%{opacity:0}8%,92%{opacity:1}100%{opacity:0}}
+  @keyframes tc-pk{0%{opacity:0;transform:translate(236px,87px)}4%{opacity:1}14%{transform:translate(300px,87px)}30%{transform:translate(300px,149px)}50%{transform:translate(300px,211px)}62%{transform:translate(300px,211px)}80%{opacity:1;transform:translate(236px,211px)}86%,100%{opacity:0;transform:translate(236px,211px)}}
+  @keyframes bc-pk{0%{opacity:0;transform:translate(236px,80px)}4%{opacity:1}14%{transform:translate(300px,80px)}26%{transform:translate(300px,132px)}38%{transform:translate(300px,184px)}54%{transform:translate(300px,236px)}62%{transform:translate(300px,236px)}80%{opacity:1;transform:translate(236px,236px)}86%,100%{opacity:0;transform:translate(236px,236px)}}
+  @keyframes oc-pk{0%{opacity:0;transform:translate(540px,80px)}4%{opacity:1}10%{transform:translate(300px,80px)}30%{transform:translate(300px,132px)}52%{transform:translate(300px,184px)}72%{transform:translate(300px,236px)}82%{transform:translate(258px,236px)}88%{transform:translate(258px,166px)}96%{opacity:1;transform:translate(87px,166px)}100%{opacity:0;transform:translate(87px,166px)}}
+  @keyframes ou-move{from{transform:translateY(-48px)}to{transform:none}}
+  .sv.playing .ou-move{transform:none}
   @media (prefers-reduced-motion:reduce){.sv.playing *{animation:none!important}}
+  [data-theme="dark"] .sv{border:1px solid var(--charcoal-lift)}
+  .sv.playing .d03{animation-delay:0.3s}
+  .sv.playing .d04{animation-delay:0.4s}
+  .sv.playing .d06{animation-delay:0.6s}
+  .sv.playing .d08{animation-delay:0.8s}
+  .sv.playing .d13{animation-delay:1.3s}
+  .sv.playing .d20{animation-delay:2s}
+  .sv.playing .d22{animation-delay:2.2s}
+  .sv.playing .d28{animation-delay:2.8s}
+  .sv.playing .d30{animation-delay:3s}
+  .sv.playing .d32{animation-delay:3.2s}
+  .sv.playing .d34{animation-delay:3.4s}
+  .sv.playing .d36{animation-delay:3.6s}
+  .sv.playing .d40{animation-delay:4s}
+  .sv.playing .d42{animation-delay:4.2s}
+  .sv.playing .d44{animation-delay:4.4s}
+  .sv.playing .d46{animation-delay:4.6s}
+  .sv.playing .d48{animation-delay:4.8s}
+  .sv.playing .d50{animation-delay:5s}
+  .sv.playing .d56{animation-delay:5.6s}
+  .sv.playing .d58{animation-delay:5.8s}
+  .sv.playing .d62{animation-delay:6.2s}
+  .sv.playing .d64{animation-delay:6.4s}
+  .sv.playing .d66{animation-delay:6.6s}
+  .sv.playing .d70{animation-delay:7s}
+  .sv.playing .d72{animation-delay:7.2s}
+  .sv.playing .d74{animation-delay:7.4s}
   [data-theme="dark"] .wk-filters button{color:#C5CFCC}
   [data-theme="dark"] .wk-filters button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--midnight)}
   [data-theme="dark"] .wk-text > p:not(.wk-meta){color:#C9D3D1}
   [data-theme="dark"] .wk-stack li{color:var(--mint);background:rgba(143,208,201,.12)}
-  [data-theme="dark"] .sv{border:1px solid var(--charcoal-lift);background:#0D1418}
   @media (max-width:980px){.wk{grid-template-columns:1fr;gap:28px;padding:40px 0}.sv{max-width:600px}}
-  @media (max-width:640px){.wk-list{margin-top:24px}.wk{padding:32px 0}.sv{border-radius:12px}.sv figcaption{left:14px;top:10px}.sv-play{right:10px;top:8px}}
+  @media (max-width:640px){.wk-list{margin-top:24px}.wk{padding:32px 0}.sv{border-radius:12px}.sv-caps{font-size:14px;min-height:4.4em;padding:12px 14px}.sv-caps p{left:14px;right:14px;top:12px}.sv-play{right:8px;top:6px}}
 
   /* ---------- Header Δ toggle (touch-friendly entry to the secret mode) ---------- */
   .delta-toggle{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text-primary);font:600 18px var(--sans);line-height:1;cursor:pointer}
@@ -538,9 +622,9 @@
     <div class="delta-range" id="delta-range" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="hello">Hi, I’m <strong>Kevant Patel</strong>, a software developer in Calgary.</p>
+        <p class="hello">Hi, I’m <strong>Kevant Patel</strong>, a backend-focused software developer in Calgary.</p>
         <h1>I build the part of the app you don’t see.</h1>
-        <p class="lede">APIs, databases, deployments, and the AI features that sit on top of them. I focus on backend engineering for AI-integrated applications, mostly with Python, FastAPI, PostgreSQL, Docker and Azure.</p>
+        <p class="lede">APIs, databases, authentication and deployments: the systems that keep an app running. I work mostly with Python, FastAPI, PostgreSQL, Docker and Azure.</p>
         <div class="actions">
           <a class="btn primary" href="#work">See my work</a>
           <a class="btn ghost" href="mailto:kevant.patel13@gmail.com">Email me</a>
@@ -643,18 +727,43 @@
             <ul class="wk-stack" aria-label="Technologies"><li>FastAPI</li><li>PostgreSQL</li><li>Vanilla JS</li><li>Azure Container Apps</li><li>GitHub Actions</li></ul>
             <a class="wk-link" href="/projects/truecare/">Read the case study<span class="sr-only">: TrueCare</span></a>
           </div>
-          <figure class="sv" data-anim="release">
-            <figcaption>release console</figcaption>
-            <button type="button" class="sv-play" aria-pressed="false" aria-label="Play the TrueCare release diagram"><span aria-hidden="true"></span></button>
-            <svg viewBox="0 0 560 300" role="img" aria-label="Diagram: traffic moves from the blue revision to the green revision in steps of 10, 30, 60 and 100 percent, with a health check at each step.">
-              <rect class="sv-box" x="40" y="66" width="200" height="64" rx="10"/><text class="sv-t" x="140" y="103" text-anchor="middle">blue, live</text>
-              <rect class="sv-box on" x="320" y="66" width="200" height="64" rx="10"/><text class="sv-t" x="420" y="103" text-anchor="middle">green, new release</text>
-              <rect class="sv-track" x="40" y="176" width="480" height="14" rx="7"/>
-              <rect class="sv-fill a-ramp" x="40" y="176" width="480" height="14" rx="7"/>
-              <g class="sv-gates"><rect x="87" y="170" width="2" height="26"/><rect x="183" y="170" width="2" height="26"/><rect x="327" y="170" width="2" height="26"/></g>
-              <g class="sv-m"><text x="88" y="218" text-anchor="middle" class="mint">10%</text><text x="184" y="218" text-anchor="middle" class="mint">30%</text><text x="328" y="218" text-anchor="middle" class="mint">60%</text><text x="520" y="218" text-anchor="end">100%</text>
-              <text x="88" y="244" text-anchor="middle" class="mint">passed</text><text x="184" y="244" text-anchor="middle" class="mint">passed</text><text x="328" y="244" text-anchor="middle" class="warn">checking</text></g>
+          <figure class="sv sv-tc" data-anim="tc">
+            <button type="button" class="sv-play" aria-label="Replay the TrueCare animation"><span aria-hidden="true"></span></button>
+            <svg viewBox="0 0 560 300" role="img" aria-label="Animation: a patient books a cardiology visit in the TrueCare portal. The request goes to FastAPI, which checks the token and the patient role, PostgreSQL saves the appointment, and the portal shows the visit as booked.">
+              <rect width="560" height="300" fill="#F0F4F8"/>
+              <rect width="560" height="44" fill="#fff"/><rect y="44" width="560" height="1" fill="#E2E8F0"/>
+              <g transform="translate(18 9)"><path d="M13 23C5.5 17.5 1.5 13.6 1.5 8.6 1.5 5.2 4 2.7 7.2 2.7c2.4 0 4.4 1.3 5.8 3.3 1.4-2 3.4-3.3 5.8-3.3 3.2 0 5.7 2.5 5.7 5.9 0 5-4 8.9-11.5 14.4Z" fill="none" stroke="#E2262C" stroke-width="2.6" stroke-linejoin="round"/><path d="M17.5 9.5h3.4v3.4h3.4v3.4h-3.4v3.4h-3.4v-3.4h-3.4v-3.4h3.4Z" fill="#E2262C" stroke="#fff" stroke-width="1.2"/></g>
+              <text x="52" y="28"><tspan class="tc-brand">TrueCare</tspan><tspan class="tc-sub2" dx="10">Patient portal</tspan></text>
+              <rect x="20" y="58" width="230" height="226" rx="14" fill="#fff" stroke="#E2E8F0"/>
+              <text class="tc-h" x="38" y="88">Book a visit</text>
+              <text class="tc-l" x="38" y="112">Department</text>
+              <rect x="38" y="118" width="194" height="30" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/><text class="tc-v" x="50" y="138">Cardiology</text>
+              <text class="tc-l" x="38" y="168">Date and time</text>
+              <rect x="38" y="174" width="194" height="30" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/><text class="tc-v" x="50" y="194">Tue, Jan 13, 10:30</text>
+              <rect x="38" y="218" width="194" height="36" rx="8" fill="#2563EB"/><text class="tc-btn" x="135" y="241" text-anchor="middle">Confirm booking</text>
+              <circle class="a-ripple d08" cx="135" cy="236" r="20" fill="#93C5FD"/>
+              <g class="a-in d66"><rect x="38" y="218" width="194" height="36" rx="8" fill="#16A34A"/><path d="M78 236l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text class="tc-btn" x="146" y="241" text-anchor="middle">Visit booked</text></g>
+              <text class="tc-l a-in d70" x="38" y="274">Appointment 1042 saved</text>
+              <path d="M250 87H272M272 211H250" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M300 112V124M300 174V186" stroke="#94A3B8" stroke-width="1.5"/>
+              <rect x="272" y="62" width="268" height="50" rx="9" fill="#0F172A"/>
+<text class="tc-mono" x="286" y="81">POST /api/appointments</text>
+<text class="tc-sub" x="286" y="97">bearer token attached</text>
+<rect class="a-blip d20" x="272" y="62" width="268" height="50" rx="9" fill="none" stroke="#60A5FA" stroke-width="2"/>
+<rect x="272" y="124" width="268" height="50" rx="9" fill="#0F172A"/>
+<text class="tc-nt" x="286" y="143">FastAPI</text>
+<text class="tc-sub" x="286" y="159">token valid, patient role allowed</text>
+<rect class="a-blip d30" x="272" y="124" width="268" height="50" rx="9" fill="none" stroke="#60A5FA" stroke-width="2"/>
+<g class="a-pop d34"><circle cx="520" cy="149.0" r="9" fill="#22C55E"/><path d="M516 149.0 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="272" y="186" width="268" height="50" rx="9" fill="#0F172A"/>
+<text class="tc-nt" x="286" y="205">PostgreSQL</text>
+<text class="tc-sub tc-m" x="286" y="221">INSERT appointment 1042</text>
+<rect class="a-blip d42" x="272" y="186" width="268" height="50" rx="9" fill="none" stroke="#60A5FA" stroke-width="2"/>
+<g class="a-pop d48"><circle cx="520" cy="211.0" r="9" fill="#22C55E"/><path d="M516 211.0 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <text class="tc-l" x="272" y="262">Runs on Azure Container Apps</text>
+              <circle class="pk tc-pk" r="5" fill="#3B82F6" stroke="#fff" stroke-width="1.5"/>
             </svg>
+            <div class="sv-caps" aria-hidden="true"><i class="sv-prog"></i><p class="c1">A patient books a visit in the TrueCare portal.</p><p class="c2">FastAPI checks the token and confirms the patient role is allowed.</p><p class="c3">PostgreSQL saves the appointment.</p><p class="c4">The API answers 201 Created and the portal shows the booked visit.</p></div>
           </figure>
         </li>
         <li class="wk" data-tags="javascript ai">
@@ -665,20 +774,46 @@
             <ul class="wk-stack" aria-label="Technologies"><li>React</li><li>Node + Express</li><li>Supabase</li><li>Pinecone</li><li>Claude API</li></ul>
             <a class="wk-link" href="/projects/beyondclassroom/">Read the case study<span class="sr-only">: BeyondClassroom</span></a>
           </div>
-          <figure class="sv" data-anim="pipeline">
-            <figcaption>matching pipeline</figcaption>
-            <button type="button" class="sv-play" aria-pressed="false" aria-label="Play the BeyondClassroom pipeline diagram"><span aria-hidden="true"></span></button>
-            <svg viewBox="0 0 560 300" role="img" aria-label="Diagram: a student profile is embedded, searched in Pinecone, and explained by Claude, ending in the top three matches.">
-              <g class="sv-n"><rect class="sv-box" x="24" y="112" width="88" height="52" rx="10"/><text class="sv-t" x="68" y="143" text-anchor="middle">profile</text></g>
-              <g class="sv-n"><rect class="sv-box" x="136" y="112" width="88" height="52" rx="10"/><text class="sv-t" x="180" y="143" text-anchor="middle">embed</text></g>
-              <g class="sv-n"><rect class="sv-box on" x="248" y="112" width="88" height="52" rx="10"/><text class="sv-t" x="292" y="143" text-anchor="middle">pinecone</text></g>
-              <g class="sv-n"><rect class="sv-box" x="360" y="112" width="88" height="52" rx="10"/><text class="sv-t" x="404" y="143" text-anchor="middle">claude</text></g>
-              <g class="sv-line"><rect x="112" y="137" width="24" height="2"/><rect x="224" y="137" width="24" height="2"/><rect x="336" y="137" width="24" height="2"/><rect x="448" y="137" width="20" height="2"/></g>
-              <path class="sv-packet a-packet" d="M0 -6 L10 0 L0 6 Z" transform="translate(112 138)"/>
-              <circle class="sv-ringbg" cx="510" cy="138" r="34"/><circle class="sv-ring a-ring" cx="510" cy="138" r="34" pathLength="100"/>
-              <text class="sv-t" x="510" y="143" text-anchor="middle">top 3</text>
-              <text class="sv-s" x="24" y="254">sample student, not real data</text>
+          <figure class="sv sv-bc" data-anim="bc">
+            <button type="button" class="sv-play" aria-label="Replay the BeyondClassroom animation"><span aria-hidden="true"></span></button>
+            <svg viewBox="0 0 560 300" role="img" aria-label="Animation: a sample student picks skills and weekly hours in BeyondClassroom. The Express API embeds the profile, Pinecone finds the nearest live projects, Claude ranks the top three, and the student sees three matches with scores.">
+              <rect width="560" height="300" fill="#F8FAFC"/>
+              <defs><linearGradient id="bcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs>
+              <rect width="560" height="44" fill="#fff"/><rect y="44" width="560" height="1" fill="#E2E8F0"/>
+              <g transform="translate(18 10)"><path d="M1.5 10.5 24.5 1.5 16 23.5 11 16Z M11 16 24.5 1.5 M11 16 10 22.5 13.6 18.8" fill="none" stroke="url(#bcg)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></g>
+              <text x="52" y="28"><tspan class="bc-brand">BeyondClassroom</tspan><tspan class="bc-sub2" dx="10">Student matching</tspan></text>
+              <rect x="20" y="58" width="230" height="226" rx="14" fill="#fff" stroke="#E2E8F0"/>
+              <text class="bc-h" x="38" y="86">Your profile</text>
+              <rect x="38" y="98" width="58" height="24" rx="12" fill="#F0FDFA" stroke="#99F6E4"/><text class="bc-chip" x="67.0" y="114" text-anchor="middle">React</text><rect x="102" y="98" width="64" height="24" rx="12" fill="#F0FDFA" stroke="#99F6E4"/><text class="bc-chip" x="134.0" y="114" text-anchor="middle">Python</text><rect x="172" y="98" width="46" height="24" rx="12" fill="#F0FDFA" stroke="#99F6E4"/><text class="bc-chip" x="195.0" y="114" text-anchor="middle">SQL</text>
+              <rect x="38" y="128" width="96" height="24" rx="12" fill="#F0FDFA" stroke="#99F6E4"/><text class="bc-chip" x="86.0" y="144" text-anchor="middle">UX research</text><rect x="140" y="128" width="92" height="24" rx="12" fill="#F0FDFA" stroke="#99F6E4"/><text class="bc-chip" x="186.0" y="144" text-anchor="middle">10 h a week</text>
+              <rect x="38" y="162" width="194" height="34" rx="8" fill="#0D9488"/><text class="bc-btn" x="135" y="184" text-anchor="middle">Find my projects</text>
+              <circle class="a-ripple d08" cx="135" cy="179" r="20" fill="#5EEAD4"/>
+              <path d="M38 210H232" stroke="#E2E8F0"/>
+              <g class="a-in d66"><circle cx="46" cy="228" r="8" fill="none" stroke="#CCFBF1" stroke-width="3"/><circle cx="46" cy="228" r="8" fill="none" stroke="#14B8A6" stroke-width="3" pathLength="100" stroke-dasharray="92 100" transform="rotate(-90 46 228)"/><text class="bc-pct" x="62" y="232">92%</text><text class="bc-v" x="98" y="232">Campus events app</text></g>
+              <g class="a-in d70"><circle cx="46" cy="250" r="8" fill="none" stroke="#CCFBF1" stroke-width="3"/><circle cx="46" cy="250" r="8" fill="none" stroke="#14B8A6" stroke-width="3" pathLength="100" stroke-dasharray="87 100" transform="rotate(-90 46 250)"/><text class="bc-pct" x="62" y="254">87%</text><text class="bc-v" x="98" y="254">Food bank inventory</text></g>
+              <g class="a-in d74"><circle cx="46" cy="272" r="8" fill="none" stroke="#CCFBF1" stroke-width="3"/><circle cx="46" cy="272" r="8" fill="none" stroke="#14B8A6" stroke-width="3" pathLength="100" stroke-dasharray="81 100" transform="rotate(-90 46 272)"/><text class="bc-pct" x="62" y="276">81%</text><text class="bc-v" x="98" y="276">Transit data dashboard</text></g>
+              <path d="M250 80H272M272 236H250" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M300 102V110M300 154V162M300 206V214" stroke="#94A3B8" stroke-width="1.5"/>
+              <rect x="272" y="58" width="268" height="44" rx="9" fill="#0F172A"/>
+<text class="bc-mono" x="286" y="77">POST /api/match</text>
+<text class="bc-sub" x="286" y="93">Node and Express API</text>
+<rect class="a-blip d20" x="272" y="58" width="268" height="44" rx="9" fill="none" stroke="#2DD4BF" stroke-width="2"/>
+<rect x="272" y="110" width="268" height="44" rx="9" fill="#0F172A"/>
+<text class="bc-nt" x="286" y="129">Embed the profile</text>
+<text class="bc-sub" x="286" y="145">skills and interests become a vector</text>
+<rect class="a-blip d28" x="272" y="110" width="268" height="44" rx="9" fill="none" stroke="#2DD4BF" stroke-width="2"/>
+<rect x="272" y="162" width="268" height="44" rx="9" fill="#0F172A"/>
+<text class="bc-nt" x="286" y="181">Pinecone search</text>
+<text class="bc-sub" x="286" y="197">5 nearest live projects</text>
+<rect class="a-blip d36" x="272" y="162" width="268" height="44" rx="9" fill="none" stroke="#2DD4BF" stroke-width="2"/>
+<rect x="272" y="214" width="268" height="44" rx="9" fill="#0F172A"/>
+<text class="bc-nt" x="286" y="233">Claude ranks the top 3</text>
+<text class="bc-sub" x="286" y="249">and explains why each one fits</text>
+<rect class="a-blip d46" x="272" y="214" width="268" height="44" rx="9" fill="none" stroke="#2DD4BF" stroke-width="2"/>
+              <text class="bc-l" x="272" y="278">Sample student, not real data</text>
+              <circle class="pk bc-pk" r="5" fill="#14B8A6" stroke="#fff" stroke-width="1.5"/>
             </svg>
+            <div class="sv-caps" aria-hidden="true"><i class="sv-prog"></i><p class="c1">A student picks skills, interests and the hours they have each week.</p><p class="c2">Express embeds the profile and Pinecone finds the nearest live projects.</p><p class="c3">Claude ranks the best three and writes why each one fits.</p><p class="c4">The student sees three matches, each with a score.</p></div>
           </figure>
         </li>
         <li class="wk" data-tags="python javascript">
@@ -689,22 +824,42 @@
             <ul class="wk-stack" aria-label="Technologies"><li>Vue 3</li><li>FastAPI</li><li>PostgreSQL</li><li>Webhooks</li></ul>
             <a class="wk-link" href="/projects/oceanarium/">Read the case study<span class="sr-only">: Oceanarium scheduling</span></a>
           </div>
-          <figure class="sv" data-anim="assign">
-            <figcaption>assignment simulator</figcaption>
-            <button type="button" class="sv-play" aria-pressed="false" aria-label="Play the Oceanarium assignment diagram"><span aria-hidden="true"></span></button>
-            <svg viewBox="0 0 560 300" role="img" aria-label="Diagram: a booking arrives by webhook and is placed on a guide's calendar slot that matches specialty, language and availability.">
-              <g class="sv-m"><text x="226" y="72" text-anchor="middle">mon</text><text x="294" y="72" text-anchor="middle">tue</text><text x="362" y="72" text-anchor="middle">wed</text><text x="430" y="72" text-anchor="middle">thu</text><text x="498" y="72" text-anchor="middle">fri</text></g>
-              <g class="sv-cells">
-                <rect x="196" y="84" width="60" height="44" rx="6"/><rect x="264" y="84" width="60" height="44" rx="6"/><rect x="332" y="84" width="60" height="44" rx="6"/><rect x="400" y="84" width="60" height="44" rx="6"/><rect x="468" y="84" width="60" height="44" rx="6"/>
-                <rect x="196" y="136" width="60" height="44" rx="6"/><rect x="264" y="136" width="60" height="44" rx="6"/><rect x="400" y="136" width="60" height="44" rx="6"/><rect x="468" y="136" width="60" height="44" rx="6"/>
-                <rect x="196" y="188" width="60" height="44" rx="6"/><rect x="264" y="188" width="60" height="44" rx="6"/><rect x="332" y="188" width="60" height="44" rx="6"/><rect x="400" y="188" width="60" height="44" rx="6"/>
-              </g>
-              <rect class="sv-busy" x="468" y="188" width="60" height="44" rx="6"/>
-              <rect class="sv-slot a-slot" x="332" y="136" width="60" height="44" rx="6"/>
-              <g class="a-booking"><rect class="sv-box on" x="24" y="134" width="124" height="48" rx="10"/><text class="sv-t" x="86" y="163" text-anchor="middle">booking in</text></g>
-              <g class="sv-line"><rect x="148" y="157" width="46" height="2"/></g>
-              <text class="sv-s mint" x="196" y="262">guide matched: trained, speaks it, free</text>
+          <figure class="sv sv-oc" data-anim="oc">
+            <button type="button" class="sv-play" aria-label="Replay the Oceanarium scheduling animation"><span aria-hidden="true"></span></button>
+            <svg viewBox="0 0 560 300" role="img" aria-label="Animation of the proposed design: a shark tunnel booking in Portuguese arrives by webhook. The API filters guides by specialty, language and free time, and Guide A is assigned on the Saturday calendar and notified.">
+              <rect width="560" height="300" fill="#0B2A3C"/>
+              <rect width="560" height="44" fill="#0E3449"/>
+              <g transform="translate(18 12)" fill="none" stroke="#3CC6D8" stroke-width="2.4" stroke-linecap="round"><path d="M1 8c3-4 6-4 9 0s6 4 9 0 4-3 6-2"/><path d="M1 16c3-4 6-4 9 0s6 4 9 0 4-3 6-2" opacity=".55"/></g>
+              <text class="oc-brand" x="52" y="28">Oceanarium scheduling</text>
+              <rect x="380" y="13" width="112" height="20" rx="10" fill="#16475F"/><text class="oc-tag" x="436" y="27" text-anchor="middle">proposed design</text>
+              <rect x="20" y="58" width="230" height="226" rx="14" fill="#0E3449"/>
+              <text class="oc-h" x="34" y="84">Saturday schedule</text>
+              <text class="oc-l" x="87" y="104" text-anchor="middle">Guide A</text><text class="oc-l" x="133" y="104" text-anchor="middle">Guide B</text><text class="oc-l" x="179" y="104" text-anchor="middle">Guide C</text><text class="oc-l" x="225" y="104" text-anchor="middle">Guide D</text><text class="oc-l" x="34" y="134">9:00</text><rect x="66" y="114" width="42" height="32" rx="6" fill="#16475F"/><rect x="112" y="114" width="42" height="32" rx="6" fill="#16475F"/><rect x="158" y="114" width="42" height="32" rx="6" fill="#16475F"/><rect x="204" y="114" width="42" height="32" rx="6" fill="#16475F"/><text class="oc-l" x="34" y="170">10:00</text><rect x="66" y="150" width="42" height="32" rx="6" fill="#16475F"/><rect x="112" y="150" width="42" height="32" rx="6" fill="#16475F"/><rect x="158" y="150" width="42" height="32" rx="6" fill="#16475F"/><rect x="204" y="150" width="42" height="32" rx="6" fill="#16475F"/><text class="oc-l" x="34" y="206">11:00</text><rect x="66" y="186" width="42" height="32" rx="6" fill="#16475F"/><rect x="112" y="186" width="42" height="32" rx="6" fill="#16475F"/><rect x="158" y="186" width="42" height="32" rx="6" fill="#16475F"/><rect x="204" y="186" width="42" height="32" rx="6" fill="#16475F"/><text class="oc-l" x="34" y="242">12:00</text><rect x="66" y="222" width="42" height="32" rx="6" fill="#16475F"/><rect x="112" y="222" width="42" height="32" rx="6" fill="#16475F"/><rect x="158" y="222" width="42" height="32" rx="6" fill="#16475F"/><rect x="204" y="222" width="42" height="32" rx="6" fill="#16475F"/><rect x="158" y="114" width="42" height="32" rx="6" fill="#B7791F"/><text class="oc-cell" x="179" y="134" text-anchor="middle">Reef</text><rect x="204" y="150" width="42" height="32" rx="6" fill="#B7791F"/><text class="oc-cell" x="225" y="170" text-anchor="middle">Sharks</text><rect x="112" y="186" width="42" height="32" rx="6" fill="#B7791F"/><text class="oc-cell" x="133" y="206" text-anchor="middle">Sharks</text><g class="a-pop d66"><rect x="66" y="150" width="42" height="32" rx="6" fill="#3CC6D8"/><text class="oc-cell dk" x="87" y="170" text-anchor="middle">Sharks</text></g>
+              <text class="oc-ok a-in d72" x="34" y="274">Guide A notified</text>
+              <path d="M300 102V110M300 154V162M300 206V214" stroke="#3C6A80" stroke-width="1.5"/>
+              <rect x="272" y="58" width="268" height="44" rx="9" fill="#0E3449"/>
+<text class="oc-mono" x="286" y="77">POST /webhooks/booking</text>
+<text class="oc-sub" x="286" y="93">Shark tunnel, 10:00, Portuguese</text>
+<rect class="a-blip d04" x="272" y="58" width="268" height="44" rx="9" fill="none" stroke="#3CC6D8" stroke-width="2"/>
+<rect x="272" y="110" width="268" height="44" rx="9" fill="#0E3449"/>
+<text class="oc-nt" x="286" y="129">Specialty: sharks</text>
+<text class="oc-sub" x="286" y="145">Guides A, B and D qualify</text>
+<rect class="a-blip d22" x="272" y="110" width="268" height="44" rx="9" fill="none" stroke="#3CC6D8" stroke-width="2"/>
+<g class="a-pop d28"><circle cx="520" cy="132.0" r="9" fill="#34D399"/><path d="M516 132.0 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="272" y="162" width="268" height="44" rx="9" fill="#0E3449"/>
+<text class="oc-nt" x="286" y="181">Language: Portuguese</text>
+<text class="oc-sub" x="286" y="197">Guides A and D speak it</text>
+<rect class="a-blip d36" x="272" y="162" width="268" height="44" rx="9" fill="none" stroke="#3CC6D8" stroke-width="2"/>
+<g class="a-pop d42"><circle cx="520" cy="184.0" r="9" fill="#34D399"/><path d="M516 184.0 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="272" y="214" width="268" height="44" rx="9" fill="#0E3449"/>
+<text class="oc-nt" x="286" y="233">Free at 10:00</text>
+<text class="oc-sub" x="286" y="249">Guide D has a tour, Guide A is free</text>
+<rect class="a-blip d50" x="272" y="214" width="268" height="44" rx="9" fill="none" stroke="#3CC6D8" stroke-width="2"/>
+<g class="a-pop d56"><circle cx="520" cy="236.0" r="9" fill="#34D399"/><path d="M516 236.0 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <text class="oc-l" x="272" y="278">Booking arrives from the ticketing platform</text>
+              <circle class="pk oc-pk" r="5" fill="#3CC6D8" stroke="#0B2A3C" stroke-width="1.5"/>
             </svg>
+            <div class="sv-caps" aria-hidden="true"><i class="sv-prog"></i><p class="c1">A tour booking arrives from the ticketing platform by webhook.</p><p class="c2">The API keeps only guides trained for the tour.</p><p class="c3">Then the guides who speak the group’s language and are free.</p><p class="c4">Guide A gets the tour on the calendar and a notification.</p></div>
           </figure>
         </li>
         <li class="wk" data-tags="javascript">
@@ -715,18 +870,43 @@
             <ul class="wk-stack" aria-label="Technologies"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
             <a class="wk-link" href="/projects/expense-splitter/">Try the live demo<span class="sr-only">: Shared Expense Splitter</span></a>
           </div>
-          <figure class="sv" data-anim="settle">
-            <figcaption>live demo</figcaption>
-            <button type="button" class="sv-play" aria-pressed="false" aria-label="Play the expense splitter diagram"><span aria-hidden="true"></span></button>
-            <svg viewBox="0 0 560 300" role="img" aria-label="Diagram: on a sample bill, Person C pays Person A and Person B pays Person A, so two payments settle three people.">
-              <path class="sv-arrow a-draw" d="M136 92 L414 92" pathLength="100"/><path class="sv-head" d="M414 86 L426 92 L414 98 Z"/>
-              <path class="sv-arrow a-draw d2" d="M268 170 L436 112" pathLength="100"/><path class="sv-head" d="M430 104 L442 108 L433 117 Z"/>
-              <g class="sv-av"><circle cx="108" cy="92" r="28"/><circle cx="452" cy="92" r="28"/><circle cx="280" cy="190" r="28"/></g>
-              <text class="sv-big" x="108" y="99" text-anchor="middle">C</text><text class="sv-big" x="452" y="99" text-anchor="middle">A</text><text class="sv-big" x="280" y="197" text-anchor="middle">B</text>
-              <text class="sv-s mint" x="275" y="80" text-anchor="middle">Person C pays Person A $35.80</text>
-              <text class="sv-s mint" x="388" y="160" text-anchor="middle">Person B pays Person A $0.25</text>
-              <text class="sv-s" x="280" y="262" text-anchor="middle">sample bill: 2 payments settle 3 people</text>
+          <figure class="sv sv-es" data-anim="es">
+            <button type="button" class="sv-play" aria-label="Replay the Shared Expense Splitter animation"><span aria-hidden="true"></span></button>
+            <svg viewBox="0 0 560 300" role="img" aria-label="Animation: three roommates log groceries, internet and cleaning. The app keeps amounts in whole cents, works out each person&#x27;s fair share and net balance, and settles everyone in two payments: C pays A $35.80 and B pays A $0.25.">
+              <rect width="560" height="300" fill="#FBFAF5"/>
+              <rect width="560" height="44" fill="#fff"/><rect y="44" width="560" height="1" fill="#E7E4D8"/>
+              <g transform="translate(18 9)"><circle cx="13" cy="13" r="11" fill="none" stroke="#1F7A54" stroke-width="2.4"/><path d="M13 2v22" stroke="#1F7A54" stroke-width="2.4"/><path d="M13 2a11 11 0 0 1 0 22Z" fill="#1F7A54"/></g>
+              <text class="es-brand" x="52" y="28">Shared Expense Splitter</text>
+              <rect x="20" y="58" width="230" height="226" rx="14" fill="#fff" stroke="#E7E4D8"/>
+              <text class="es-h" x="38" y="86">This month</text>
+              <g class="a-in d03"><circle cx="48" cy="111" r="11" fill="#E3F1E9"/><text class="es-av" x="48" y="116" text-anchor="middle">A</text><text class="es-v" x="68" y="108">Groceries</text><text class="es-l" x="68" y="123">paid by A</text><text class="es-amt" x="232" y="116" text-anchor="end">$96.30</text></g>
+              <g class="a-in d08"><circle cx="48" cy="145" r="11" fill="#E3F1E9"/><text class="es-av" x="48" y="150" text-anchor="middle">B</text><text class="es-v" x="68" y="142">Internet</text><text class="es-l" x="68" y="157">paid by B</text><text class="es-amt" x="232" y="150" text-anchor="end">$60.00</text></g>
+              <g class="a-in d13"><circle cx="48" cy="179" r="11" fill="#E3F1E9"/><text class="es-av" x="48" y="184" text-anchor="middle">C</text><text class="es-v" x="68" y="176">Cleaning</text><text class="es-l" x="68" y="191">paid by C</text><text class="es-amt" x="232" y="184" text-anchor="end">$24.45</text></g>
+              <path d="M38 200H232" stroke="#E7E4D8"/>
+              <text class="es-l" x="38" y="218">Total $180.75, $60.25 each</text>
+              <g class="a-in d66"><path d="M38 240H70" stroke="#2F9E6B" stroke-width="2"/><path d="M68 236l6 4-6 4Z" fill="#2F9E6B"/><text class="es-pay" x="82" y="244">C pays A $35.80</text></g>
+              <g class="a-in d70"><path d="M38 266H70" stroke="#2F9E6B" stroke-width="2"/><path d="M68 262l6 4-6 4Z" fill="#2F9E6B"/><text class="es-pay" x="82" y="270">B pays A $0.25</text></g>
+              <path d="M300 102V110M300 154V162M300 206V214" stroke="#B9C4BC" stroke-width="1.5"/>
+              <rect x="272" y="58" width="268" height="44" rx="9" fill="#1C2B24"/>
+<text class="es-nt" x="286" y="77">Whole cents</text>
+<text class="es-sub es-m" x="286" y="93">9630 + 6000 + 2445 = 18075</text>
+<rect class="a-blip d22" x="272" y="58" width="268" height="44" rx="9" fill="none" stroke="#6FCF97" stroke-width="2"/>
+<rect x="272" y="110" width="268" height="44" rx="9" fill="#1C2B24"/>
+<text class="es-nt" x="286" y="129">Fair share</text>
+<text class="es-sub es-m" x="286" y="145">18075 / 3 = 6025 each</text>
+<rect class="a-blip d32" x="272" y="110" width="268" height="44" rx="9" fill="none" stroke="#6FCF97" stroke-width="2"/>
+<rect x="272" y="162" width="268" height="44" rx="9" fill="#1C2B24"/>
+<text class="es-nt" x="286" y="181">Net balances</text>
+<text class="es-sub es-m" x="286" y="197">A +3605, B −25, C −3580</text>
+<rect class="a-blip d44" x="272" y="162" width="268" height="44" rx="9" fill="none" stroke="#6FCF97" stroke-width="2"/>
+<rect x="272" y="214" width="268" height="44" rx="9" fill="#1C2B24"/>
+<text class="es-nt" x="286" y="233">Greedy settle</text>
+<text class="es-sub" x="286" y="249">biggest debt pays biggest credit</text>
+<rect class="a-blip d56" x="272" y="214" width="268" height="44" rx="9" fill="none" stroke="#6FCF97" stroke-width="2"/>
+<g class="a-pop d62"><circle cx="520" cy="236.0" r="9" fill="#2F9E6B"/><path d="M516 236.0 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <text class="es-l" x="272" y="278">Runs in the browser, backed up as JSON</text>
             </svg>
+            <div class="sv-caps" aria-hidden="true"><i class="sv-prog"></i><p class="c1">Roommates log who paid for what.</p><p class="c2">Every amount is kept in whole cents, so nothing rounds wrong.</p><p class="c3">Each balance is what a person paid minus their fair share.</p><p class="c4">A greedy pass settles everyone in two payments.</p></div>
           </figure>
         </li>
         <li class="wk" data-tags="python">
@@ -737,19 +917,49 @@
             <ul class="wk-stack" aria-label="Technologies"><li>FastAPI</li><li>PostgreSQL</li><li>Docker</li></ul>
             <a class="wk-link" href="/projects/ourly/">See the plan and preview<span class="sr-only">: Ourly</span></a>
           </div>
-          <figure class="sv" data-anim="swap">
-            <figcaption>shift board preview</figcaption>
-            <button type="button" class="sv-play" aria-pressed="false" aria-label="Play the Ourly shift board diagram"><span aria-hidden="true"></span></button>
-            <svg viewBox="0 0 560 300" role="img" aria-label="Diagram: a weekly shift board where Employee B offers a Thursday shift and Employee C takes it.">
-              <g class="sv-m"><text x="60" y="56">mon</text><text x="130" y="56">tue</text><text x="200" y="56">wed</text><text x="270" y="56">thu</text><text x="340" y="56">fri</text><text x="410" y="56">sat</text><text x="480" y="56">sun</text></g>
-              <g class="sv-cells"><rect x="54" y="68" width="62" height="64" rx="6"/><rect x="124" y="68" width="62" height="64" rx="6"/><rect x="194" y="68" width="62" height="64" rx="6"/><rect x="264" y="68" width="62" height="64" rx="6"/><rect x="334" y="68" width="62" height="64" rx="6"/><rect x="404" y="68" width="62" height="64" rx="6"/><rect x="474" y="68" width="62" height="64" rx="6"/>
-              <rect x="54" y="142" width="62" height="64" rx="6"/><rect x="124" y="142" width="62" height="64" rx="6"/><rect x="194" y="142" width="62" height="64" rx="6"/><rect x="264" y="142" width="62" height="64" rx="6"/><rect x="334" y="142" width="62" height="64" rx="6"/><rect x="404" y="142" width="62" height="64" rx="6"/><rect x="474" y="142" width="62" height="64" rx="6"/></g>
-              <g class="sv-shift"><rect x="60" y="76" width="50" height="48" rx="5"/><rect x="200" y="76" width="50" height="48" rx="5"/><rect x="130" y="150" width="50" height="48" rx="5"/><rect x="410" y="150" width="50" height="48" rx="5"/><rect x="480" y="76" width="50" height="48" rx="5"/></g>
-              <rect class="sv-offer" x="270" y="76" width="50" height="48" rx="5"/>
-              <rect class="sv-taken a-take" x="270" y="76" width="50" height="48" rx="5"/>
-              <text class="sv-s" x="8" y="105">Emp B</text><text class="sv-s" x="8" y="179">Emp C</text>
-              <text class="sv-s mint" x="295" y="250" text-anchor="middle">Employee B offers Thursday, Employee C takes it</text>
+          <figure class="sv sv-ou" data-anim="ou">
+            <button type="button" class="sv-play" aria-label="Replay the Ourly animation"><span aria-hidden="true"></span></button>
+            <svg viewBox="0 0 560 300" role="img" aria-label="Animation of the Ourly design preview: Employee B offers a Thursday shift, the API keeps it inside one business, Employee C takes it, and the manager approves so the shift moves to Employee C and both are notified.">
+              <rect width="560" height="300" fill="#17142A"/>
+              <rect width="560" height="44" fill="#1E1A33"/>
+              <g transform="translate(18 9)"><circle cx="13" cy="13" r="10" fill="none" stroke="#8B7CF6" stroke-width="3"/><path d="M13 13V7M13 13l4 3" stroke="#F6C453" stroke-width="2.4" stroke-linecap="round"/></g>
+              <text class="ou-brand" x="52" y="29">Ourly</text>
+              <rect x="388" y="13" width="104" height="20" rx="10" fill="#2E2850"/><text class="ou-tag" x="440" y="27" text-anchor="middle">design preview</text>
+              <rect x="20" y="58" width="230" height="226" rx="14" fill="#221E3A"/>
+              <text class="ou-h" x="36" y="84">Week of Jan 12</text>
+              <text class="ou-l" x="120" y="106" text-anchor="middle">Wed</text><text class="ou-l" x="170" y="106" text-anchor="middle">Thu</text><text class="ou-l" x="220" y="106" text-anchor="middle">Fri</text>
+              <text class="ou-l" x="36" y="144">Emp B</text><text class="ou-l" x="36" y="192">Emp C</text>
+              <rect x="98" y="118" width="44" height="40" rx="7" fill="#2E2850"/><rect x="148" y="118" width="44" height="40" rx="7" fill="#2E2850"/><rect x="198" y="118" width="44" height="40" rx="7" fill="#2E2850"/>
+              <rect x="98" y="166" width="44" height="40" rx="7" fill="#2E2850"/><rect x="148" y="166" width="44" height="40" rx="7" fill="#2E2850"/><rect x="198" y="166" width="44" height="40" rx="7" fill="#2E2850"/>
+              <rect x="198" y="118" width="44" height="40" rx="7" fill="#5B4BC4"/><text class="ou-cell" x="220" y="142" text-anchor="middle">10–6</text>
+              <rect x="98" y="166" width="44" height="40" rx="7" fill="#5B4BC4"/><text class="ou-cell" x="120" y="190" text-anchor="middle">12–8</text>
+              <rect class="a-blip d06 hold-out" x="148" y="118" width="44" height="40" rx="7" fill="none" stroke="#F6C453" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <g class="ou-move"><rect x="148" y="166" width="44" height="40" rx="7" fill="#8B7CF6"/><text class="ou-cell" x="170" y="190" text-anchor="middle">4–10</text></g>
+              <g class="a-pop d64"><circle cx="190" cy="168" r="7" fill="#F6C453"/><path d="M187 168l2 2 4-4" fill="none" stroke="#1E1A33" stroke-width="1.8" stroke-linecap="round"/></g>
+              <text class="ou-l" x="36" y="230">Shift status</text>
+              <rect x="36" y="240" width="62" height="22" rx="11" fill="#2E2850"/><rect class="a-blip d06 hold" x="36" y="240" width="62" height="22" rx="11" fill="#8B7CF6"/><text class="ou-pill" x="67.0" y="255" text-anchor="middle">offered</text><rect x="104" y="240" width="54" height="22" rx="11" fill="#2E2850"/><rect class="a-blip d40 hold" x="104" y="240" width="54" height="22" rx="11" fill="#8B7CF6"/><text class="ou-pill" x="131.0" y="255" text-anchor="middle">taken</text><rect x="164" y="240" width="72" height="22" rx="11" fill="#2E2850"/><rect class="a-blip d58 hold" x="164" y="240" width="72" height="22" rx="11" fill="#8B7CF6"/><text class="ou-pill" x="200.0" y="255" text-anchor="middle">approved</text>
+              <path d="M300 102V110M300 154V162M300 206V214" stroke="#463F70" stroke-width="1.5"/>
+              <rect x="272" y="58" width="268" height="44" rx="9" fill="#221E3A"/>
+<text class="ou-mono" x="286" y="77">POST /shifts/42/offer</text>
+<text class="ou-sub" x="286" y="93">sent by Employee B</text>
+<rect class="a-blip d08" x="272" y="58" width="268" height="44" rx="9" fill="none" stroke="#8B7CF6" stroke-width="2"/>
+<rect x="272" y="110" width="268" height="44" rx="9" fill="#221E3A"/>
+<text class="ou-nt" x="286" y="129">Tenant check</text>
+<text class="ou-sub" x="286" y="145">only this business&#x27;s staff can see it</text>
+<rect class="a-blip d22" x="272" y="110" width="268" height="44" rx="9" fill="none" stroke="#8B7CF6" stroke-width="2"/>
+<g class="a-pop d28"><circle cx="520" cy="132.0" r="9" fill="#8B7CF6"/><path d="M516 132.0 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="272" y="162" width="268" height="44" rx="9" fill="#221E3A"/>
+<text class="ou-mono" x="286" y="181">POST /shifts/42/take</text>
+<text class="ou-sub" x="286" y="197">Employee C, status pending</text>
+<rect class="a-blip d40" x="272" y="162" width="268" height="44" rx="9" fill="none" stroke="#8B7CF6" stroke-width="2"/>
+<rect x="272" y="214" width="268" height="44" rx="9" fill="#221E3A"/>
+<text class="ou-nt" x="286" y="233">Manager approves</text>
+<text class="ou-sub" x="286" y="249">shift moves, both employees notified</text>
+<rect class="a-blip d56" x="272" y="214" width="268" height="44" rx="9" fill="none" stroke="#8B7CF6" stroke-width="2"/>
+<g class="a-pop d62"><circle cx="520" cy="236.0" r="9" fill="#F6C453"/><path d="M516 236.0 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <text class="ou-l" x="272" y="278">Planned: FastAPI, PostgreSQL, Docker</text>
             </svg>
+            <div class="sv-caps" aria-hidden="true"><i class="sv-prog"></i><p class="c1">Employee B offers Thursday’s shift.</p><p class="c2">The API scopes every query to one business, so other tenants never see it.</p><p class="c3">Employee C takes the shift and it waits for approval.</p><p class="c4">The manager approves and both employees are notified.</p></div>
           </figure>
         </li>
       </ul>
@@ -761,7 +971,7 @@
     <div class="wrap about">
       <div>
         <h2>About</h2>
-        <p class="big">I’m a software developer in Calgary. I build backend systems, APIs and the AI features that sit on top of them, and I care about shipping them reliably.</p>
+        <p class="big">I’m a backend-focused software developer in Calgary. I build APIs, databases and the services behind them, and I care about shipping them reliably.</p>
         <p>I started working in my family’s retail business in India when I was twelve. That’s where I learned how a small business actually runs: stock, schedules, customers, and the systems that hold it together.</p>
         <p>I came to Calgary and finished the Software Development Diploma at SAIT in April 2026. Today I lead the food and consumables team at a new Walmart store, which keeps me close to the problems I like solving in code: people, shifts, inventory and time.</p>
         <p>At SAIT I was an Outreach Wellness Leader, and a Zen Den Facilitator in the Student LEAD program with Student Development and Counselling, so I’m comfortable with the human side of a project too: listening and explaining things clearly.</p>

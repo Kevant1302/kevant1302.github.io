@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://www.kevlops.com">
-    <img src="assets/social/og-image.png" alt="Kevlops: I build the part of the app you don't see. Kevant Patel, backend engineering for AI-integrated applications, Calgary." width="100%">
+    <img src="assets/social/og-image.png" alt="Kevlops: I build the part of the app you don't see. Kevant Patel, backend-focused software developer, Calgary." width="100%">
   </a>
 </p>
 
@@ -14,7 +14,7 @@
 
 # Kevlops
 
-The personal portfolio of **Kevant Patel**, a software developer in Calgary focused on backend engineering for AI-integrated applications.
+The personal portfolio of **Kevant Patel**, a backend-focused software developer in Calgary.
 
 It's hand-written HTML, CSS and JavaScript with no framework, no build step and no trackers, served by GitHub Pages at **[www.kevlops.com](https://www.kevlops.com)**. Underneath the portfolio there's a working terminal, a public JSON API, a theme that follows Calgary's sunset, a hidden mountain range, and five project case studies with demos you can actually use.
 

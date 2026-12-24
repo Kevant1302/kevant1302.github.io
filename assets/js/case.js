@@ -180,6 +180,96 @@
     pick(Math.max(0, chips.findIndex(function (c) { return c.dataset.role === 'nurse'; })));
   })();
 
+  /* ---------- BeyondClassroom: profile playground (runs in the browser, sample projects) ---------- */
+  (function () {
+    var root = $('#playground'); if (!root) return;
+    var skillBtns = $$('[data-skills] button', root), interestBtns = $$('[data-interest] button', root);
+    var hours = $('#play-hours', root), hoursOut = $('[data-hours-out]', root), list = $('.pg-rank', root), live = $('[data-live]', root);
+    var PROJECTS = [
+      { t: 'Transit data dashboard', s: ['Python', 'SQL', 'Data viz'], i: 'Civic tech', h: 8 },
+      { t: 'Food bank volunteer app', s: ['React', 'SQL', 'Node'], i: 'Civic tech', h: 8 },
+      { t: 'Clinic wait-time tracker', s: ['Python', 'SQL', 'UX research'], i: 'Health', h: 10 },
+      { t: 'Open-source docs search', s: ['React', 'Node'], i: 'Education', h: 6 },
+      { t: 'Campus events app', s: ['React', 'UX research'], i: 'Education', h: 5 },
+      { t: 'Recipe nutrition API', s: ['Python', 'Node'], i: 'Health', h: 12 }
+    ];
+    var DEFAULTS = { skills: ['Python', 'SQL', 'React'], interest: 'Civic tech', hours: 8 };
+    function joinWords(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+    function state() {
+      return {
+        skills: skillBtns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.textContent; }),
+        interest: (interestBtns.filter(function (b) { return b.getAttribute('aria-checked') === 'true'; })[0] || {}).textContent,
+        hours: +hours.value
+      };
+    }
+    // 70 points for skills the project needs, 20 for a shared interest, 10 for having the hours.
+    function score(p, st) {
+      var have = p.s.filter(function (x) { return st.skills.indexOf(x) > -1; }), miss = p.s.filter(function (x) { return st.skills.indexOf(x) < 0; });
+      var pts = 70 * have.length / p.s.length + (p.i === st.interest ? 20 : 0) + 10 * Math.min(1, st.hours / p.h);
+      var why = [];
+      why.push(have.length ? 'Uses your ' + joinWords(have) : 'None of your skills yet');
+      if (miss.length) why.push('needs ' + joinWords(miss));
+      why.push(p.i === st.interest ? p.i.toLowerCase() + ', like you' : p.i.toLowerCase());
+      why.push(st.hours >= p.h ? 'fits your ' + st.hours + ' h' : 'asks for ' + p.h + ' h, you have ' + st.hours);
+      return { p: p, n: Math.round(pts), why: why.join(', ') + '.' };
+    }
+    var rows = {};
+    PROJECTS.forEach(function (p) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="pos"></span><b>' + esc(p.t) + '</b><span class="sc"></span><small></small><span class="bar" aria-hidden="true"><i></i></span>';
+      rows[p.t] = li; list.appendChild(li);
+    });
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function render(announce) {
+      var st = state();
+      hoursOut.textContent = st.hours + ' h';
+      var ranked = PROJECTS.map(function (p) { return score(p, st); }).sort(function (a, b) { return b.n - a.n || a.p.t.localeCompare(b.p.t); });
+      var before = {};
+      if (!calm) ranked.forEach(function (r) { before[r.p.t] = rows[r.p.t].getBoundingClientRect().top; });
+      ranked.forEach(function (r, i) {
+        var li = rows[r.p.t];
+        li.className = i < 3 ? 'top' : (r.n < 40 ? 'low' : '');
+        $('.pos', li).textContent = String(i + 1);
+        $('.sc', li).textContent = r.n + '%';
+        $('small', li).textContent = r.why;
+        $('.bar i', li).style.transform = 'scaleX(' + (r.n / 100) + ')';
+        list.appendChild(li);
+      });
+      if (!calm) ranked.forEach(function (r) {   // slide rows to their new place
+        var li = rows[r.p.t], dy = before[r.p.t] - li.getBoundingClientRect().top;
+        if (!dy) return;
+        li.style.transition = 'none'; li.style.transform = 'translateY(' + dy + 'px)';
+        requestAnimationFrame(function () { li.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s ease,opacity .3s ease'; li.style.transform = ''; });
+      });
+      if (announce) say(live, 'Top match: ' + ranked[0].p.t + ', ' + ranked[0].n + ' percent. Then ' + ranked[1].p.t + ' and ' + ranked[2].p.t + '.');
+      root.__pg = ranked;
+    }
+    skillBtns.forEach(function (b) {
+      b.addEventListener('click', function () { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); render(true); });
+    });
+    function pickInterest(b, focus) {
+      interestBtns.forEach(function (o) { o.setAttribute('aria-checked', String(o === b)); o.tabIndex = o === b ? 0 : -1; });
+      if (focus) b.focus();
+      render(true);
+    }
+    interestBtns.forEach(function (b, i) {
+      b.tabIndex = b.getAttribute('aria-checked') === 'true' ? 0 : -1;
+      b.addEventListener('click', function () { pickInterest(b); });
+      b.addEventListener('keydown', function (e) {
+        var n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (n) { e.preventDefault(); pickInterest(interestBtns[(i + n + interestBtns.length) % interestBtns.length], true); }
+      });
+    });
+    hours.addEventListener('input', function () { render(false); });
+    hours.addEventListener('change', function () { render(true); });
+    $('[data-reset]', root).addEventListener('click', function () {
+      skillBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(DEFAULTS.skills.indexOf(b.textContent) > -1)); });
+      interestBtns.forEach(function (b) { b.setAttribute('aria-checked', String(b.textContent === DEFAULTS.interest)); b.tabIndex = b.textContent === DEFAULTS.interest ? 0 : -1; });
+      hours.value = DEFAULTS.hours; render(true);
+    });
+    render(false);
+  })();
+
   /* ---------- BeyondClassroom: step-through matching pipeline ---------- */
   (function () {
     var root = $('#pipeline'); if (!root) return;

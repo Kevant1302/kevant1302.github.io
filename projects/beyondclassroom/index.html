@@ -56,30 +56,51 @@
     <h1>BeyondClassroom</h1>
     <p class="lede">Students describe their skills and interests. A retrieval pipeline finds the closest real projects in Pinecone, and Claude ranks the top three and explains why each one fits.</p>
     <div class="status-line"><span class="tag">Completed class project</span><span class="tag">Public repository</span></div>
-    <dl class="facts"><div><dt>My role</dt><dd>Project Manager and software development contributor</dd></div><div><dt>Team</dt><dd>6 students</dd></div><div><dt>Timeline</dt><dd>2026, SAIT Emerging Trends</dd></div><div><dt>Status</dt><dd>Completed. App online, public repository</dd></div></dl>
-    <div class="cs-links"><a href="https://github.com/Kevant1302/BeyondClassroom">View the repository</a><a href="https://beyondclassroom.app/">Open the app</a></div>
+    <dl class="facts"><div><dt>My role</dt><dd>Project Manager and software development contributor</dd></div><div><dt>Team</dt><dd>6 students</dd></div><div><dt>Timeline</dt><dd>2026, SAIT Emerging Trends</dd></div><div><dt>Status</dt><dd>Completed. Public repository</dd></div></dl>
+    <div class="cs-links"><a href="https://github.com/Kevant1302/BeyondClassroom">View the repository</a></div>
   </div>
 </div>
 <section class="glance-wrap" aria-labelledby="glance-title">
   <div class="wrap">
     <h2 id="glance-title">At a glance</h2>
-    <dl class="glance"><div><dt>The problem</dt><dd>Students struggle to find real-world projects that fit their skills, interests and the hours they actually have.</dd></div><div><dt>The solution</dt><dd>Students build a profile; a retrieval pipeline searches live projects in Pinecone and Claude explains the three best matches.</dd></div><div><dt>My contribution</dt><dd>Project manager for the team: scope, sprint planning, coordination and delivery, plus software development contributions.</dd></div><div><dt>Architecture</dt><dd>React and Vite, a Node and Express API, Supabase for PostgreSQL and sign-in, Pinecone vector search and the Claude API. CI/CD to Vercel and Render.</dd></div><div><dt>Try it</dt><dd>Step through one match: profile, embedding, Pinecone search and Claude explanation. <a href="#pipeline">Go to the demo</a></dd></div><div><dt>What it shows</dt><dd>Leading a team to ship an AI feature, and understanding how retrieval-augmented generation fits together.</dd></div></dl>
+    <dl class="glance"><div><dt>The problem</dt><dd>Students struggle to find real-world projects that fit their skills, interests and the hours they actually have.</dd></div><div><dt>The solution</dt><dd>Students build a profile; a retrieval pipeline searches live projects in Pinecone and Claude explains the three best matches.</dd></div><div><dt>My contribution</dt><dd>Project manager for the team: scope, sprint planning, coordination and delivery, plus software development contributions.</dd></div><div><dt>Architecture</dt><dd>React and Vite, a Node and Express API, Supabase for PostgreSQL and authentication, Pinecone vector search and the Claude API. CI/CD to Vercel and Render.</dd></div><div><dt>Try it</dt><dd>Step through one match: profile, embedding, Pinecone search and Claude explanation. <a href="#pipeline">Go to the demo</a></dd></div><div><dt>What it shows</dt><dd>Leading a team to ship an AI feature, and understanding how retrieval-augmented generation fits together.</dd></div></dl>
   </div>
 </section>
 <section class="cs-section tight" aria-labelledby="bc-screen">
   <div class="wrap">
     <h2 id="bc-screen" class="sr-only">The app</h2>
-    <div data-tabs>
-      <div class="seg" role="tablist" aria-label="BeyondClassroom screens"><button type="button" role="tab" id="tab-0" aria-controls="shot-panel" aria-selected="true" tabindex="0" data-img="/assets/projects/beyondclassroom/signin" data-url="beyondclassroom.app/login" data-alt="BeyondClassroom sign-in page: a teal panel describing AI matching, live projects and tracking, next to the sign-in form." data-cap="<strong>Sign in.</strong> Returning students land in the profile builder and can run their matches again at any time.">Sign in</button></div>
-      <div class="browser" id="shot-panel" role="tabpanel" aria-labelledby="tab-0" aria-live="polite">
-        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><code data-tab-url>beyondclassroom.app/login</code></div>
-        <picture class="shot wide">
-          <source data-tab-src media="(max-width:700px)" srcset="/assets/projects/beyondclassroom/signin-mobile.webp" width="600" height="1077">
-          <img data-tab-img src="/assets/projects/beyondclassroom/signin-1200.webp" srcset="/assets/projects/beyondclassroom/signin-720.webp 720w, /assets/projects/beyondclassroom/signin-1200.webp 1200w" sizes="(max-width:1260px) 92vw, 1150px" width="1200" height="417" alt="BeyondClassroom sign-in page: a teal panel describing AI matching, live projects and tracking, next to the sign-in form." fetchpriority="high">
-        </picture>
-      </div>
-      <p class="shot-caption" data-tab-cap><strong>Sign in.</strong> Returning students land in the profile builder and can run their matches again at any time.</p>
+    <div class="browser">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><code>beyondclassroom.app</code></div>
+      <picture class="shot wide">
+        <source media="(max-width:700px)" srcset="/assets/projects/beyondclassroom/signin-mobile.webp" width="600" height="1077">
+        <img src="/assets/projects/beyondclassroom/signin-1200.webp" srcset="/assets/projects/beyondclassroom/signin-720.webp 720w, /assets/projects/beyondclassroom/signin-1200.webp 1200w" sizes="(max-width:1260px) 92vw, 1150px" width="1200" height="417" alt="The BeyondClassroom app: a teal panel introducing AI matching, live projects and progress tracking." fetchpriority="high">
+      </picture>
     </div>
+    <div class="pg-head">
+      <h2 id="play-title">Try different skills</h2>
+      <p class="intro">Pick skills, an interest and the hours you have. Six sample projects re-rank as you go, using the same idea as the real matcher: skills first, then interest, then time.</p>
+    </div>
+    <div class="panel" id="playground" role="region" aria-labelledby="play-title">
+      <div class="panel-top">
+        <span class="label">profile playground</span><span class="pill">sample projects</span>
+        <div class="ctl"><button type="button" class="pbtn" data-reset>Reset</button></div>
+      </div>
+      <div class="panel-body pg">
+        <div class="pg-controls">
+          <fieldset><legend>Skills</legend><div class="pg-chips" data-skills>
+            <button type="button" aria-pressed="true">Python</button><button type="button" aria-pressed="true">SQL</button><button type="button" aria-pressed="true">React</button><button type="button" aria-pressed="false">Node</button><button type="button" aria-pressed="false">UX research</button><button type="button" aria-pressed="false">Data viz</button>
+          </div></fieldset>
+          <fieldset><legend>Interest</legend><div class="pg-chips" role="radiogroup" aria-label="Interest" data-interest>
+            <button type="button" role="radio" aria-checked="true">Civic tech</button><button type="button" role="radio" aria-checked="false">Health</button><button type="button" role="radio" aria-checked="false">Education</button>
+          </div></fieldset>
+          <div class="pg-hours"><label for="play-hours">Hours a week</label><output for="play-hours" data-hours-out>8 h</output>
+            <input type="range" id="play-hours" min="2" max="20" step="1" value="8"></div>
+        </div>
+        <ol class="pg-rank" aria-label="Projects ranked for this profile"></ol>
+        <p class="sr-only" role="status" data-live></p>
+      </div>
+    </div>
+    <p class="note">Sample projects and scores, worked out in your browser to show how matching trades off skills, interest and time. The live system uses Pinecone and Claude.</p>
   </div>
 </section>
 
@@ -133,7 +154,7 @@
     <dl>
       <div><dt>Matching</dt><dd>Claude analyses the profile and picks the three best-fitting projects, with explanations that name the student’s own skills.</dd></div>
       <div><dt>Profile</dt><dd>A builder for skills, interests, experience level and weekly availability, with a match score ring on every result.</dd></div>
-      <div><dt>Auth</dt><dd>JWT sign-in through Supabase, with case-insensitive email login.</dd></div>
+      <div><dt>Auth</dt><dd>JWT authentication through Supabase, with case-insensitive email matching.</dd></div>
       <div><dt>Quality</dt><dd>Jest tests for backend middleware and routes, Vitest tests for frontend API helpers.</dd></div>
       <div><dt>Delivery</dt><dd>Two GitHub Actions workflows: CI on every push and pull request, and a deploy to Render and then Vercel on main.</dd></div>
     </dl>

@@ -294,14 +294,25 @@
       if (wkStatus) wkStatus.textContent = f === 'all' ? 'Showing all ' + shown + ' projects.' : 'Showing ' + shown + (shown === 1 ? ' project that uses ' : ' projects that use ') + FILTER_NAMES[f] + '.';
     });
   });
+  function playCard(fig) {
+    fig.classList.remove('playing');
+    void fig.offsetWidth; // restart the animation on every press
+    fig.classList.add('playing');
+  }
   $$('.sv-play').forEach(function (b) {
     var fig = b.closest('.sv');
-    b.addEventListener('click', function () {
-      fig.classList.remove('playing');
-      void fig.offsetWidth; // restart the animation on every press
-      fig.classList.add('playing');
-    });
+    b.addEventListener('click', function () { playCard(fig); });
   });
+  // Each card tells its story once when it first scrolls into view; the still frame is the ending.
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && 'IntersectionObserver' in window) {
+    var cardObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { playCard(e.target); cardObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.55 });
+    $$('.sv').forEach(function (f) { cardObs.observe(f); });
+  }
 
   /* ---------- theme ---------- */
   var themeButtons = $$('[data-action="theme"]');
